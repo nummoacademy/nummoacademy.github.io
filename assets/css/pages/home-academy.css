@@ -1,0 +1,59 @@
+/* NEMMO Academy: أقسام الصفحة الرئيسية بهوية الأكاديمية (مجالات، دورات، كيف تعمل، مدرّبونا) */
+.page-home .ac-arch{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#13294f,#0b1b3a)}
+.page-home .ac-arch__fallback{width:46%;height:auto;opacity:.9}
+.page-home .nm-stage__arch.ac-arch{overflow:hidden}
+.page-home .nm-stage__arch.ac-arch img{position:absolute;inset:0;left:0;bottom:auto;width:100%;max-width:100%;height:100%;transform:none;object-fit:cover;object-position:center}
+
+.page-home .ac-fields__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2rem}
+.page-home .ac-field{background:var(--surface,#fff);border:1px solid var(--border,#e5e7eb);border-radius:18px;padding:1.4rem 1.3rem;transition:transform .35s,box-shadow .35s,border-color .35s}
+.page-home .ac-field:hover{transform:translateY(-6px);box-shadow:0 18px 36px -14px rgba(13,27,42,.22);border-color:#C9A227}
+.page-home .ac-field__ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#0B1B3A,#1c3566);color:#D9B25F;font-size:1.3rem;margin-bottom:.9rem}
+.page-home .ac-field h3{margin:0 0 .35rem;font-size:1.1rem}
+.page-home .ac-field p{margin:0;font-size:.92rem;line-height:1.8}
+.page-home .ac-fields__note{text-align:center;margin:1.8rem 0 0;font-size:.98rem}
+.page-home .ac-fields__note a{color:#B8921E;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+.page-home .ac-course{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:2rem;align-items:center;max-width:920px;margin:2rem auto 0;background:var(--surface,#fff);border:1px solid var(--border,#e5e7eb);border-radius:24px;overflow:hidden;box-shadow:0 22px 50px -26px rgba(13,27,42,.35)}
+.page-home .ac-course__media{background:linear-gradient(160deg,#13294f,#0b1b3a);align-self:stretch;display:flex;align-items:flex-end;justify-content:center;min-height:280px}
+.page-home .ac-course__media img{width:100%;max-height:340px;object-fit:contain;object-position:bottom}
+.page-home .ac-course__body{padding:1.8rem 1.6rem 1.8rem 0}
+.page-home .ac-course__body h3{margin:.5rem 0 .2rem;font-size:1.6rem}
+.page-home .ac-tag{display:inline-block;background:rgba(201,162,39,.14);color:#8a6b10;border:1px solid rgba(201,162,39,.45);border-radius:999px;padding:.2rem .85rem;font-size:.82rem;font-weight:700}
+.page-home .ac-by{margin:0 0 .7rem;color:#B8921E;font-weight:700}
+.page-home .ac-course__btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.1rem}
+.page-home .ac-btn{display:inline-flex;align-items:center;justify-content:center;padding:.7rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
+.page-home .ac-btn--gold{background:#C9A227;color:#081321}
+.page-home .ac-btn--gold:hover{transform:translateY(-3px);box-shadow:0 12px 24px -10px rgba(201,162,39,.8)}
+.page-home .ac-btn--ghost{border:1.5px solid #C9A227;color:#8a6b10}
+.page-home .ac-btn--ghost:hover{background:rgba(201,162,39,.12)}
+
+.page-home .ac-steps{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;counter-reset:s}
+.page-home .ac-steps li{position:relative;background:var(--surface,#fff);border:1px solid var(--border,#e5e7eb);border-radius:18px;padding:1.6rem 1.3rem;text-align:center}
+.page-home .ac-steps b{display:grid;place-items:center;width:46px;height:46px;margin:0 auto .8rem;border-radius:50%;background:#C9A227;color:#081321;font-size:1.2rem}
+.page-home .ac-steps h3{margin:0 0 .4rem;font-size:1.1rem}
+.page-home .ac-steps p{margin:0;font-size:.92rem}
+
+.page-home .ac-person{display:flex;align-items:center;gap:1.4rem;max-width:560px;margin:2rem auto 0;background:var(--surface,#fff);border:1px solid var(--border,#e5e7eb);border-radius:20px;padding:1.2rem 1.4rem}
+.page-home .ac-person img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:top;background:#0B1B3A;flex:none;border:3px solid #C9A227}
+.page-home .ac-person h3{margin:0 0 .15rem;font-size:1.15rem}
+.page-home .ac-person p{margin:.2rem 0 0;font-size:.92rem}
+
+[data-theme="dark"] .page-home .ac-tag{color:#e6c456 !important}
+[data-theme="dark"] .page-home .ac-btn--ghost{color:#e6c456 !important}
+[data-theme="dark"] .page-home .ac-btn--gold{color:#081321 !important}
+[data-theme="dark"] .page-home .ac-by,[data-theme="dark"] .page-home .ac-fields__note a{color:#e6c456 !important}
+[data-theme="dark"] .page-home .ac-field h3,[data-theme="dark"] .page-home .ac-steps h3,[data-theme="dark"] .page-home .ac-course__body h3,[data-theme="dark"] .page-home .ac-person h3{color:#fff !important}
+[data-theme="dark"] .page-home .ac-steps b{color:#081321 !important}
+
+@media(max-width:900px){
+  .page-home .ac-fields__grid{grid-template-columns:repeat(2,1fr)}
+  .page-home .ac-steps{grid-template-columns:1fr}
+  .page-home .ac-course{grid-template-columns:1fr}
+  .page-home .ac-course__body{padding:0 1.4rem 1.6rem}
+  .page-home .ac-course__media{min-height:240px}
+}
+@media(max-width:520px){
+  .page-home .ac-fields__grid{grid-template-columns:1fr}
+  .page-home .ac-person{flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.page-home .ac-field,.page-home .ac-btn{transition:none}}

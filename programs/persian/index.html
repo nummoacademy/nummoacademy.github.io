@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="../../assets/css/pages/persian-lessons.css">
   <link rel="stylesheet" href="../../assets/css/pages/platform.css">
   <link rel="stylesheet" href="../../assets/css/pages/persian-hero.css">
+  <link rel="stylesheet" href="../../assets/css/pages/home-hero.css">
   <style>
     .page-persian .hero{
       position:relative;
@@ -183,6 +184,25 @@
     </div>
     <svg class="pz-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 90, 480 0, 760 38 S 1250 80, 1440 30 L1440 80 L0 80 Z"/><path d="M0 52 C 300 10, 560 90, 860 48 S 1300 20, 1440 56 L1440 80 L0 80 Z"/></svg>
   </section>
+<section class="nm-book" id="book" aria-label="الكتاب التفاعلي">
+  <div class="nm-book__inner">
+    <div class="nm-book__head">
+      <span class="nm-book__kicker">كتيّب الدرس الأول</span>
+      <h2>تصفّح الكتاب بنفسك</h2>
+      <p>تتقلّب صفحاته تلقائياً، أو أوقفها وقلّبها بيدك.</p>
+    </div>
+    <div class="nm-book__wrap"><div class="nm-book__scale"><div class="nm-book__view">
+      <div class="nm-book__shadow"></div>
+      <div class="nm-book__book" id="nmBook"><div class="nm-leaf nm-leaf--cover"><div class="nm-face nm-face--front"><div class="nm-face__k">أكاديمية نُمو</div><div class="nm-face__w">فارسی</div><div class="nm-face__line"></div><div class="nm-face__m">الفارسية</div><div class="nm-face__n">الدرس الأول</div></div><div class="nm-face nm-face--back"><div class="nm-face__k">التحية</div><div class="nm-face__w">سلام</div><div class="nm-face__line"></div><div class="nm-face__m">مرحباً</div><div class="nm-face__n">salām</div></div></div><div class="nm-leaf"><div class="nm-face nm-face--front"><div class="nm-face__k">التحية</div><div class="nm-face__w">خوش آمدید</div><div class="nm-face__line"></div><div class="nm-face__m">أهلاً بك</div><div class="nm-face__n">khosh āmadid</div></div><div class="nm-face nm-face--back"><div class="nm-face__k">المجاملة</div><div class="nm-face__w">ممنون</div><div class="nm-face__line"></div><div class="nm-face__m">شكراً</div><div class="nm-face__n">mamnun</div></div></div><div class="nm-leaf"><div class="nm-face nm-face--front"><div class="nm-face__k">المجاملة</div><div class="nm-face__w">لطفاً</div><div class="nm-face__line"></div><div class="nm-face__m">من فضلك</div><div class="nm-face__n">lotfan</div></div><div class="nm-face nm-face--back"><div class="nm-face__k">الأصدقاء</div><div class="nm-face__w">دوست</div><div class="nm-face__line"></div><div class="nm-face__m">صديق</div><div class="nm-face__n">dust</div></div></div><div class="nm-leaf"><div class="nm-face nm-face--front"><div class="nm-face__k">الأصدقاء</div><div class="nm-face__w">خداحافظ</div><div class="nm-face__line"></div><div class="nm-face__m">مع السلامة</div><div class="nm-face__n">khodāhāfez</div></div><div class="nm-face nm-face--back"><div class="nm-face__k">الأرقام</div><div class="nm-face__w">یک، دو، سه</div><div class="nm-face__line"></div><div class="nm-face__m">واحد، اثنان، ثلاثة</div><div class="nm-face__n">yek, do, se</div></div></div><div class="nm-leaf"><div class="nm-face nm-face--front"><div class="nm-face__k">الأرقام</div><div class="nm-face__w">چهار، پنج</div><div class="nm-face__line"></div><div class="nm-face__m">أربعة، خمسة</div><div class="nm-face__n">chahār, panj</div></div><div class="nm-face nm-face--back"><div class="nm-face__k">نراكم قريباً</div><div class="nm-face__w">به زودی</div><div class="nm-face__line"></div><div class="nm-face__m">إلى اللقاء قريباً</div><div class="nm-face__n">be zudi</div></div></div></div>
+    </div></div></div>
+    <div class="nm-book__ctrl">
+      <button type="button" class="nm-round" id="nmBookNext" aria-label="الصفحة التالية"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="nm-play" id="nmBookPlay">إيقاف التقليب</button>
+      <button type="button" class="nm-round" id="nmBookPrev" aria-label="الصفحة السابقة"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="nm-book__count" id="nmBookCount" aria-live="off">1 / 6</div>
+  </div>
+</section>
   <section id="about-program" class="section section-light">
     <div class="container">
       <div class="section-title text-right-desktop"><span>ABOUT THE PROGRAM</span><h2>نبذة عن البرنامج</h2></div>
@@ -253,5 +273,6 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 <script src="../../assets/js/persian-hero.js" defer></script>
+<script src="../../assets/js/hero-book.js" defer></script>
 </body>
 </html>
