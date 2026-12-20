@@ -1,6 +1,6 @@
 /* Service worker لمنصة أكاديمية نمو: يتيح التثبيت ويحفظ نسخة للعمل بدون اتصال.
    غيّر رقم النسخة عند تحديث الملفات الثابتة. */
-const V = 'nemmo-app-v2';
+const V = 'nemmo-app-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {

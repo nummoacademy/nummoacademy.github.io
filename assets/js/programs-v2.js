@@ -141,14 +141,14 @@
           '<span class="pg-cover__hex">' + ic(c.i) + '</span>' +
           '<span class="pg-orbit-i pg-orbit-i--1">' + ic(c.i2) + '</span>' +
           '<span class="pg-orbit-i pg-orbit-i--2">' + ic(c.i3) + '</span>' +
-          '<span class="pg-soon"><i></i>قريباً</span>' +
+          '<span class="pg-soon"><i></i>مقترحة</span>' +
         '</div>' +
         '<div class="pg-card__body">' +
           '<span class="pg-cat">' + PG_CATS[c.cat] + '</span>' +
           '<h3>' + c.t + '</h3>' +
           '<p>' + c.d + '</p>' +
           '<ul class="pg-topics">' + c.topics.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
-          '<div class="pg-card__foot"><a class="pg-btn pg-btn--line pg-btn--sm" href="' + wa(msg) + '" target="_blank" rel="noopener noreferrer">' + ic('bell') + '<span>أخبرني عند الإطلاق</span></a></div>' +
+          '<div class="pg-card__foot"><a class="pg-btn pg-btn--line pg-btn--sm" href="' + wa(msg) + '" target="_blank" rel="noopener noreferrer">' + ic('bell') + '<span>أخبرني عند توفرها</span></a></div>' +
         '</div></article></div>';
     }).join('');
   }

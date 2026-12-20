@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#062B3F">
-<meta name="description" content="منصة أكاديمية نمو: دورة اللغة الفارسية، فيديوهات مجانية، وباقة كتيبات رفيقك في السفر. ادخل بكود الاشتراك أو ثبّتها على هاتفك.">
+<meta name="description" content="منصة أكاديمية نمو: دورات تعليمية وتدريبية مع مدرّبين مختصين. ادخل بكود الاشتراك أو ثبّتها على هاتفك.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -361,6 +361,15 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+#fieldList{grid-template-columns:repeat(3,1fr)}@media(max-width:860px){#fieldList{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){#fieldList{grid-template-columns:1fr}}
+.ac-pic{display:grid;place-items:center}
+.ac-cap{width:44%;color:var(--accent);opacity:.9}
+.ac-pic img{position:absolute;inset:0;left:0;transform:none;width:100%;height:100%;max-width:100%;object-fit:cover}
+.ac-person{display:flex;align-items:center;gap:22px;max-width:620px;margin:0 auto;padding:22px;border-radius:24px;background:var(--surface);border:1px solid var(--line)}
+.ac-person img{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 15%;flex:none;border:3px solid var(--accent)}
+.ac-person h3{font-size:1.3rem;margin-bottom:2px}.ac-person p{color:var(--fg-2);margin:4px 0 10px}
+.ac-note{text-align:center;margin-top:22px;color:var(--fg-2)}.ac-note a{color:var(--accent-text);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:560px){.ac-person{flex-direction:column;text-align:center}}
 </style>
 
 <div id="app" dir="rtl" lang="ar">
@@ -373,10 +382,9 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
     </button>
     <nav class="nav" id="nav" aria-label="القائمة الرئيسية">
       <button data-go="courses">الدورات</button>
-      <button data-go="booklets">رفيقك في السفر</button>
-      <button data-go="videos">فيديوهات مجانية</button>
-      <button data-go="teacher">الأستاذة</button>
-      <button data-go="faq">أسئلة شائعة</button>
+      <button data-go="fields">مجالاتنا</button>
+      <button data-go="instructors">مدرّبونا</button>
+      <button data-go="how">كيف تبدأ</button>
       <a href="../">موقع الأكاديمية</a>
       <button class="nav-m" data-login>دخول الطلاب</button>
       <button class="nav-m" id="installBtn2" hidden>ثبّت التطبيق</button>
@@ -395,48 +403,122 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <a class="pill" data-go="booklets" href="#booklets"><i>جديد</i> باقة كتيبات «رفيقك في السفر»</a>
-        <h1>تعلّم الفارسية لتتحدث بها فعلاً</h1>
-        <p class="lead">دورة عملية للناطقين بالعربية بإشراف الأستاذة زهراء سعد أحمد. دروس مسجلة وتمارين وكتيبات مصورة لمواقف السفر والتجارة والدراسة في إيران.</p>
+        <a class="pill" data-go="courses" href="#courses"><i>الآن</i> دورة اللغة الفارسية متاحة</a>
+        <h1>نتعلّم اليوم… لنصنع فرص الغد</h1>
+        <p class="lead">أكاديمية ناشئة تقدّم دورات تعليمية وتدريبية عملية على يد مدرّبين مختصين. ادخل المنصة، تابع دروسك، وانمُ بمهاراتك خطوة بعد خطوة.</p>
         <div class="cta-row">
-          <button class="btn btn-accent" data-go="videos" id="heroVids"></button>
-          <button class="btn btn-ghost" data-view="persian">تفاصيل الدورة</button>
+          <button class="btn btn-accent" data-go="courses">تصفّح الدورات</button>
+          <button class="btn btn-ghost" data-login>دخول الطلاب</button>
         </div>
-        <ul class="facts" id="facts"></ul>
+        <ul class="facts"><li><b>1</b><span>دورة متاحة الآن</span></li><li><b>أونلاين</b><span>تعلّم من أي مكان</span></li><li><b>جوال وحاسوب</b><span>ثبّت المنصة كتطبيق</span></li></ul>
       </div>
       <div class="hero-visual">
         <div class="hexbox">
           <div class="hex-ring"></div><div class="hex-in"></div>
-          <div class="hex-pic"><img src="img/zahraa-cutout.webp" alt="الأستاذة زهراء سعد أحمد" width="574" height="742" fetchpriority="high"></div>
+          <div class="hex-pic ac-pic"><svg class="ac-cap" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M60 22 8 46l52 24 52-24z"/><path d="M28 58v22c0 8 15 16 32 16s32-8 32-16V58"/><path d="M112 46v32"/></svg><img src="img/academy-hero.jpg" alt="" onerror="this.remove()"></div>
         </div>
-        <div class="chip c1" id="chip1"></div>
-        <div class="chip c2" id="chip2"></div>
-        <div class="phrase" id="phrase" aria-live="off"><span class="fa" lang="fa" dir="rtl"></span><span class="ar"></span><span class="tr"></span></div>
+        <div class="chip c1" id="acChip1"></div>
+        <div class="chip c2" id="acChip2"></div>
       </div>
     </div>
-    <div class="ribbon" aria-hidden="true"><div class="track" id="track"></div></div>
+  </section>
+
+  <section class="sec" id="fields">
+    <div class="wrap">
+      <div class="sec-head"><h2>مجالات نعمل على بنائها</h2><p>مجالات نطمح لتقديم دورات فيها مع مدرّبين مختصين. تُضاف الدورة هنا عندما تكون جاهزة فعلاً.</p></div>
+      <div class="grid4" id="fieldList"></div>
+    </div>
   </section>
 
   <section class="sec" id="courses">
     <div class="wrap">
       <div class="sec-head">
         <h2>دورات الأكاديمية</h2>
-        <p>تبدأ الأكاديمية بدورة اللغة الفارسية، وتتسع المنصة لدورات أخرى تُضاف تباعاً.</p>
+        <p>دورتنا الأولى متاحة الآن، وتتسع المنصة لدورات المدرّبين الذين ينضمون إلينا.</p>
       </div>
       <div class="courses" id="courseList"></div>
     </div>
   </section>
 
+  <section class="sec alt" id="how">
+    <div class="wrap">
+      <div class="sec-head"><h2>كيف تبدأ</h2></div>
+      <ol class="steps" id="acSteps"></ol>
+    </div>
+  </section>
+
+  <section class="sec" id="instructors">
+    <div class="wrap">
+      <div class="sec-head"><h2>تعرّف على مدرّبينا</h2></div>
+      <article class="ac-person">
+        <img src="img/zahraa-portrait.webp" alt="الأستاذة زهراء سعد أحمد" width="160" height="160" loading="lazy">
+        <div><h3>الأستاذة زهراء سعد أحمد</h3><p class="t-role">مدرّبة اللغة الفارسية</p><p>تشرف على دورة اللغة الفارسية، وهي أول مدرّبينا في الأكاديمية.</p><button class="btn btn-line btn-sm" data-view="persian">تفاصيل الدورة</button></div>
+      </article>
+      <p class="ac-note">هل أنت مدرّب وترغب في نشر دورتك في أكاديمية نمو؟ <a href="https://wa.me/9647770300029?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D8%AF%D8%B1%D9%91%D8%A8%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D9%86%D8%B4%D8%B1%20%D8%AF%D9%88%D8%B1%D8%AA%D9%8A%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D9%86%D9%85%D9%88" target="_blank" rel="noopener">تواصل معنا عبر واتساب.</a></p>
+    </div>
+  </section>
+
+  <section style="padding-top:clamp(40px,6vw,80px)">
+    <div class="wrap">
+      <div class="cta">
+        <h2>ابدأ من دورتك الأولى</h2>
+        <div class="cta-row" style="margin:0">
+          <button class="btn btn-accent" data-go="courses">تصفّح الدورات</button>
+          <button class="btn btn-ghost" data-login>لدي كود دخول</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+</main>
+
+<!-- ============ COURSE PAGE ============ -->
+<main id="v-persian" hidden>
+  <section class="chero">
+    <div class="wrap">
+      <div>
+        <button class="back" data-view="home">‹ العودة إلى الأكاديمية</button>
+        <h1>دورة اللغة الفارسية</h1>
+        <p>برنامج عملي يربط اللغة بالحياة الواقعية: من الحروف والأصوات إلى محادثات المطار والفندق والسوق والعيادة والصفقات التجارية.</p>
+        <div class="tagrow" style="margin-top:20px" id="cTags"></div>
+        <ul class="facts" id="facts"></ul>
+      </div>
+      <aside class="enroll">
+        <div class="fa" lang="fa">خوش آمدید</div>
+        <ul id="cInc"></ul>
+        <a class="btn btn-accent" id="cWa" target="_blank" rel="noopener"></a>
+        <button class="btn btn-ghost" data-login>لدي كود دخول</button>
+      </aside>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>محتوى الدورة</h2><p id="sylSub"></p></div>
+      <div class="syl" id="syl"></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap"><div class="cta">
+      <h2>ومعها باقة «رفيقك في السفر»: 14 كتيباً للمواقف الحقيقية</h2>
+      <button class="btn btn-accent" data-go="booklets">استعرض الأغلفة</button>
+    </div></div>
+  </section>
   <section class="sec alt" id="videos">
     <div class="wrap">
       <div class="sec-head">
         <h2>جرّب الدورة قبل الاشتراك</h2>
         <p>مقاطع قصيرة مجانية من الدورة بصوت الأستاذة، تعرّفك بالأسلوب والمستوى.</p>
       </div>
-      <div class="vids" id="vidList"></div>
+      <div class="vids" id="vidList2"></div>
     </div>
   </section>
-
   <section class="sec book" id="booklets">
     <div class="wrap">
       <div class="book-head">
@@ -457,14 +539,12 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
       </div>
     </div>
   </section>
-
   <section class="sec" id="why">
     <div class="wrap">
       <div class="sec-head"><h2>كيف نُعلّم الفارسية</h2><p>لا نكتفي بالقواعد. نضعك في المواقف التي ستعيشها فعلاً، ونعطيك ما تعود إليه بعد الدرس.</p></div>
       <div class="grid4" id="pillars"></div>
     </div>
   </section>
-
   <section class="sec alt" id="teacher">
     <div class="wrap teacher">
       <div class="t-pic"><div class="a"></div><div class="b"><img src="img/zahraa-portrait.webp" alt="الأستاذة زهراء سعد أحمد" width="760" height="760" loading="lazy"></div></div>
@@ -476,21 +556,18 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
       </div>
     </div>
   </section>
-
-  <section class="sec" id="how">
+  <section class="sec" id="pHow">
     <div class="wrap">
       <div class="sec-head"><h2>كيف تبدأ</h2></div>
       <ol class="steps" id="steps"></ol>
     </div>
   </section>
-
   <section class="sec alt" id="faq">
     <div class="wrap">
       <div class="sec-head"><h2>أسئلة شائعة</h2></div>
       <div class="faq" id="faqList"></div>
     </div>
   </section>
-
   <section style="padding-top:clamp(64px,9vw,112px)">
     <div class="wrap">
       <div class="cta">
@@ -501,44 +578,6 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
         </div>
       </div>
     </div>
-  </section>
-</main>
-
-<!-- ============ COURSE PAGE ============ -->
-<main id="v-persian" hidden>
-  <section class="chero">
-    <div class="wrap">
-      <div>
-        <button class="back" data-view="home">‹ العودة إلى الأكاديمية</button>
-        <h1>دورة اللغة الفارسية</h1>
-        <p>برنامج عملي يربط اللغة بالحياة الواقعية: من الحروف والأصوات إلى محادثات المطار والفندق والسوق والعيادة والصفقات التجارية.</p>
-        <div class="tagrow" style="margin-top:20px" id="cTags"></div>
-      </div>
-      <aside class="enroll">
-        <div class="fa" lang="fa">خوش آمدید</div>
-        <ul id="cInc"></ul>
-        <a class="btn btn-accent" id="cWa" target="_blank" rel="noopener"></a>
-        <button class="btn btn-ghost" data-login>لدي كود دخول</button>
-      </aside>
-    </div>
-  </section>
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head"><h2>محتوى الدورة</h2><p id="sylSub"></p></div>
-      <div class="syl" id="syl"></div>
-    </div>
-  </section>
-  <section class="sec alt">
-    <div class="wrap">
-      <div class="sec-head"><h2>مقاطع مجانية</h2></div>
-      <div class="vids" id="vidList2"></div>
-    </div>
-  </section>
-  <section class="sec">
-    <div class="wrap"><div class="cta">
-      <h2>ومعها باقة «رفيقك في السفر»: 14 كتيباً للمواقف الحقيقية</h2>
-      <button class="btn btn-accent" data-go="booklets">استعرض الأغلفة</button>
-    </div></div>
   </section>
 </main>
 
@@ -576,9 +615,9 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
     <div class="ftr-grid">
       <div>
         <div class="brand"><img src="img/logo.png" alt="" width="44" height="44"><span><b>أكاديمية نمو</b><small>NEMMO ACADEMY</small></span></div>
-        <p>أكاديمية تعليمية تربط اللغة بالحياة الواقعية. تبدأ بدورة اللغة الفارسية للناطقين بالعربية.</p>
+        <p>أكاديمية تعليمية تقدّم دورات عملية مع مدرّبين مختصين. دورتنا الأولى: اللغة الفارسية للناطقين بالعربية.</p>
       </div>
-      <div><h4>الأكاديمية</h4><a href="../">موقع الأكاديمية</a><button data-go="courses">الدورات</button><button data-go="booklets">رفيقك في السفر</button><button data-go="teacher">الأستاذة</button><button data-go="faq">أسئلة شائعة</button></div>
+      <div><h4>الأكاديمية</h4><a href="../">موقع الأكاديمية</a><button data-go="courses">الدورات</button><button data-go="instructors">مدرّبونا</button><button data-go="how">كيف تبدأ</button></div>
       <div><h4>للطلاب</h4><button data-login>دخول الطلاب</button><a id="ftWa" target="_blank" rel="noopener">تواصل عبر واتساب</a></div>
     </div>
     <div class="copy">© 2026 أكاديمية نمو. جميع الحقوق محفوظة.</div>
@@ -789,11 +828,13 @@ const lessonCount=LESSONS.length;
 function btnWa(el,txt,msg){el.href=wa(msg);el.innerHTML=IC.wa+`<span>${txt}</span>`}
 function paintSession(){const s=store.get('nemmo.session',null);$('#loginBtn').textContent=s?'منطقة الطالب':'دخول الطلاب'}
 paintSession();
-$('#heroVids').innerHTML=IC.play+'<span>شاهد الفيديوهات المجانية</span>';
 $('#facts').innerHTML=[[lessonCount,'درساً مسجلاً'],[MODULES.length,'وحدات تدريبية'],[BOOKLETS.length,'كتيباً مصوراً'],[FREE_VIDEOS.length,'مقاطع مجانية']].map(([n,l])=>`<li><b>${n}</b><span>${l}</span></li>`).join('');
-$('#chip1').innerHTML=IC.play+'<span>دروس مسجلة<br>وتمارين تفاعلية</span>';
-$('#chip2').innerHTML=IC.book+'<span>14 كتيباً<br>لمواقف السفر</span>';
-$('#track').innerHTML=[...PHRASES,...PHRASES,...PHRASES,...PHRASES].map(p=>`<div class="rb"><span class="fa" lang="fa">${p.fa}</span><span class="ar">${p.ar}</span></div>`).join('');
+$('#acChip1').innerHTML=IC.cap+'<span>دورات مع<br>مدرّبين مختصين</span>';
+$('#acChip2').innerHTML=IC.play+'<span>تابع دروسك<br>وتقدّمك</span>';
+const FIELDS=[{t:'لغات',d:'نبدأ بها، وأولى دوراتنا فيها.',i:'chat'},{t:'أعمال وتسويق',d:'مهارات تساعد أصحاب المهن على النمو.',i:'pen'},{t:'تقنية وذكاء اصطناعي',d:'أدوات العصر في خدمة المتعلم.',i:'play'},{t:'تصميم وإبداع',d:'من الفكرة إلى التنفيذ.',i:'pen'},{t:'صحة وحياة',d:'معرفة تحسّن جودة الحياة.',i:'clock'},{t:'تعليم وتطوير',d:'لمن يعلّم ولمن يتطوّر.',i:'cap'}];
+$('#fieldList').innerHTML=FIELDS.map(f=>`<div class="pillar"><div class="ic">${IC[f.i]}</div><h3>${f.t}</h3><p>${f.d}</p></div>`).join('');
+const AC_STEPS=[{t:'اختر دورتك',d:'تصفّح الدورات المتاحة واقرأ التفاصيل.'},{t:'اشترك عبر واتساب',d:'راسلنا، ويصلك كود الدخول إلى المنصة.'},{t:'تعلّم وتابع تقدّمك',d:'شاهد دروسك من هاتفك أو حاسوبك.'}];
+$('#acSteps').innerHTML=AC_STEPS.map(x=>`<li><h3>${x.t}</h3><p>${x.d}</p></li>`).join('');
 
 /* دورات */
 $('#courseList').innerHTML=COURSES.map(c=>c.status==='open'?`
@@ -806,7 +847,7 @@ $('#courseList').innerHTML=COURSES.map(c=>c.status==='open'?`
       <div class="cta-row" style="margin-top:8px"><button class="btn btn-accent" data-view="${c.id}">تفاصيل الدورة</button><a class="btn btn-line" data-enroll target="_blank" rel="noopener">اطلب الاشتراك</a></div>
     </div>
   </article>`:'').join('')+`
-  <div class="soon"><div class="hx">${IC.plus}</div><div><h3>دورات جديدة قريباً</h3><p>نضيف دورات جديدة إلى المنصة تباعاً. شاركنا ما تحب أن تتعلمه.</p></div><a class="btn btn-line" data-suggest target="_blank" rel="noopener">اقترح دورة</a></div>`;
+  <div class="soon"><div class="hx">${IC.plus}</div><div><h3>ماذا تحب أن تتعلّم؟</h3><p>نبني دوراتنا القادمة بحسب احتياج المتعلمين. شاركنا اقتراحك.</p></div><a class="btn btn-line" data-suggest target="_blank" rel="noopener">اقترح دورة</a></div>`;
 $$('[data-enroll]').forEach(a=>a.href=wa(CONFIG.enrollMsg));
 $$('[data-suggest]').forEach(a=>a.href=wa('السلام عليكم، أقترح إضافة دورة في أكاديمية نمو:'));
 
@@ -816,7 +857,7 @@ function vidCards(){return FREE_VIDEOS.map((v,i)=>{
   return `<${tag.split(' ')[0]} class="vid" ${tag.split(' ').slice(1).join(' ')} data-vid="${i}">
     <div class="poster"><span class="fa" lang="fa">${v.fa}</span><span class="play">${IC.play}</span><span class="badge ${has?'free':''}">${has?'مجاني':'يُضاف قريباً'}</span></div>
     <div class="vid-t"><h3>${v.t}</h3><p>${v.d}</p></div></${tag.split(' ')[0]}>`}).join('')}
-$('#vidList').innerHTML=vidCards(); $('#vidList2').innerHTML=vidCards();
+$('#vidList2').innerHTML=vidCards();
 document.addEventListener('click',e=>{
   const c=e.target.closest('.vid'); if(!c)return;
   const v=FREE_VIDEOS[+c.dataset.vid];
@@ -967,10 +1008,6 @@ $('#lDone').onclick=()=>{done.has(cur)?done.delete(cur):done.add(cur);store.set(
 /* =====================================================================
    عبارات الهيرو المتبدلة
    ===================================================================== */
-const ph=$('#phrase'); let pi=0;
-function paintPhrase(){const p=PHRASES[pi];$('.fa',ph).textContent=p.fa;$('.ar',ph).textContent=p.ar;$('.tr',ph).textContent=p.tr}
-paintPhrase();
-if(!reduced)setInterval(()=>{ph.classList.add('swap');setTimeout(()=>{pi=(pi+1)%PHRASES.length;paintPhrase();ph.classList.remove('swap')},360)},3200);
 
 /* مفاتيح عامة */
 document.addEventListener('keydown',e=>{
