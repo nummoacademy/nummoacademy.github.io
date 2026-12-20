@@ -57,3 +57,9 @@
   .page-home .ac-person{flex-direction:column;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){.page-home .ac-field,.page-home .ac-btn{transition:none}}
+
+.page-home .nm-stage__arch.ac-arch img{object-position:50% 22%}
+.page-home .ac-fig{margin:2rem auto;max-width:860px;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -28px rgba(13,27,42,.45)}
+.page-home .ac-fig img{display:block;width:100%;height:auto}
+.page-home .ac-fig--wide{max-width:760px;margin-bottom:1.5rem}
+.page-home .ac-fig figcaption{position:absolute;inset-inline-start:12px;bottom:10px;font-size:.72rem;color:#fff;background:rgba(8,19,33,.6);padding:.2rem .6rem;border-radius:999px;backdrop-filter:blur(4px)}
