@@ -176,3 +176,13 @@
 .pz-hero .pz-word--b b{color:#F5F0E1 !important}.pz-hero .pz-word--b span{color:#B9C3D6 !important}
 .pz-hero .pz-word--c b{color:#0B1B3A !important}.pz-hero .pz-word--c span{color:#3B2A07 !important}
 @media (max-width:991px){.pz-greet small{display:block;margin:0}}
+
+/* YouTube sample lessons (16:9 cards) */
+.page-persian .lesson-slide.lesson-slide--yt{flex:0 0 clamp(290px,30vw,360px)!important}
+.page-persian .lesson-card.lesson-card--yt{aspect-ratio:auto!important;height:auto!important}
+.page-persian .lesson-card--yt .lesson-card__video-wrapper{flex:none!important;height:auto!important;aspect-ratio:16/9;background:#000}
+.page-persian .lesson-card--yt .lesson-card__video-wrapper iframe{position:absolute!important;inset:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important}
+.page-persian .lesson-card--yt .lesson-card__content{background:#0b132b!important;margin-top:0!important}
+@media(max-width:600px){.page-persian .lesson-slide.lesson-slide--yt{flex:0 0 86vw!important}}
+.page-persian .lesson-card--yt .lesson-card__video-wrapper{display:block!important;width:100%!important;height:0!important;min-height:0!important;padding-top:56.25%!important;aspect-ratio:auto!important;flex:0 0 auto!important}
+.page-persian .lesson-card--yt .btn-link-watch,.page-persian .lesson-card--yt .btn-link-watch span,.page-persian .lesson-card--yt .btn-link-watch i{color:#e6c456!important}
