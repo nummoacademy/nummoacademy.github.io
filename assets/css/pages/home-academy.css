@@ -63,3 +63,9 @@
 .page-home .ac-fig img{display:block;width:100%;height:auto}
 .page-home .ac-fig--wide{max-width:760px;margin-bottom:1.5rem}
 .page-home .ac-fig figcaption{position:absolute;inset-inline-start:12px;bottom:10px;font-size:.72rem;color:#fff;background:rgba(8,19,33,.6);padding:.2rem .6rem;border-radius:999px;backdrop-filter:blur(4px)}
+
+/* هيدر الهاتف في الوضع الفاتح خلفيته بيضاء: نجعل الاسم وزر المظهر كحليين ليظهرا */
+@media (max-width:991px){
+  html:not([data-theme="dark"]) .page-home .site-logo__title{color:#0d1b2a}
+  html:not([data-theme="dark"]) .page-home .theme-toggle-btn{color:#0d1b2a !important;background:rgba(13,27,42,.05) !important}
+}

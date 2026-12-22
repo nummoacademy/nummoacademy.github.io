@@ -813,7 +813,9 @@ function show(v,after){
 function goSection(id){
   const run=()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})};
   $('#nav').classList.remove('open');
-  if(view!=='home'){show('home',()=>setTimeout(run,30))}else run();
+  const host=document.getElementById(id)?.closest('main[id^="v-"]');   // القسم قد يكون في صفحة الدورة لا الرئيسية
+  const target=host?host.id.slice(2):'home';
+  if(view!==target){show(target,()=>setTimeout(run,30))}else run();
 }
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]'); if(g){e.preventDefault();goSection(g.dataset.go);return}
