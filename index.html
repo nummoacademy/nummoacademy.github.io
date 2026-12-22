@@ -19,7 +19,7 @@
   <meta name='theme-color' content='#081321'>
   <link rel='preconnect' href='https://fonts.googleapis.com'>
   <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
-  <link href='https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700;800&display=swap' rel='stylesheet'>
+  <link href='https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700;800&display=swap' rel='stylesheet'>
   <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css'>
   <link rel='stylesheet' href='assets/css/base/variables.css'>
   <link rel='stylesheet' href='assets/css/responsive/mobile-fix.css'>
@@ -33,6 +33,8 @@
   <link rel='stylesheet' href='assets/css/pages/home-hero.css'>
   <link rel='stylesheet' href='assets/css/pages/platform.css'>
   <link rel='stylesheet' href='assets/css/pages/home-academy.css'>
+  <link rel='stylesheet' href='assets/css/word-game.css'>
+  <link rel='stylesheet' href='assets/css/alive.css'>
   <style>
     .hero-section {
       position: relative;
@@ -335,7 +337,7 @@
       </ul>
     </nav>
     <div class='site-header__actions'>
-      <button type='button' class='btn btn-hero-gold js-open-registration' data-program='عام - أكاديمية نُمو'><i class='fa-solid fa-user-plus'></i><span>اشترك الآن</span></button>
+      <button type='button' class='btn btn-hero-gold js-open-registration' data-program='عام - أكاديمية نُمو'><i class='fa-solid fa-user-plus'></i><span>سجّل مسبقاً</span></button>
       <button id='themeToggle' class='theme-toggle-btn' aria-label='تبديل المظهر'><i data-lucide='moon' class='moon-icon'></i><i data-lucide='sun' class='sun-icon' style='display:none;'></i></button>
       <button id='mobileMenuBtn' class='mobile-menu-btn' aria-label='فتح القائمة' aria-expanded='false'><span class='hamburger-bar'></span><span class='hamburger-bar'></span><span class='hamburger-bar'></span></button>
     </div>
@@ -353,7 +355,7 @@
         <a href='app/' class='nm-btn nm-btn--line'>ادخل المنصة</a>
       </div>
       <div class='nm-hero__stats'>
-        <div class='nm-stat'><b>1</b><span>دورة متاحة الآن</span></div>
+        <div class='nm-stat'><b>70</b><span>درساً في دورتنا الأولى</span></div>
         <div class='nm-stats-sep'></div>
         <div class='nm-stat'><b>أونلاين</b><span>تعلّم من أي مكان</span></div>
       </div>
@@ -365,30 +367,30 @@
           <svg class='ac-arch__fallback' viewBox='0 0 120 120' fill='none' stroke='#D9B25F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M60 22 8 46l52 24 52-24z'/><path d='M28 58v22c0 8 15 16 32 16s32-8 32-16V58'/><path d='M112 46v32'/></svg>
           <img src='assets/images/academy/hero.jpg' alt='' loading='eager' onerror="this.remove()">
         </div>
-        <div class='nm-chip nm-chip--a'><b>مهارات</b><span>Skills</span></div>
-        <div class='nm-chip nm-chip--b'><b>لغات</b><span>Languages</span></div>
-        <div class='nm-chip nm-chip--c'><b>تنمية</b><span>Growth</span></div>
+        <div class='nm-chip nm-live' data-live-word></div>
       </div>
     </div>
   </div>
 </section>
+<div class='al-ribbon' data-ribbon aria-hidden='true'></div>
 <section id='fields' class='section ac-fields'>
   <div class='container'>
     <div class='section-title'><span>OUR DIRECTION</span><h2>مجالات نعمل على بنائها</h2><p>هذه هي المجالات التي نطمح لتقديم دورات فيها مع مدرّبين مختصين. بعضها قيد التجهيز، وبعضها ينتظر مدرّبه.</p></div>
-    <div class='ac-fields__grid'><article class='ac-field'><div class='ac-field__ico'><i class='fa-solid fa-language'></i></div><h3>لغات</h3><p>نبدأ بها، وأولى دوراتنا فيها.</p></article><article class='ac-field'><div class='ac-field__ico'><i class='fa-solid fa-briefcase'></i></div><h3>أعمال وتسويق</h3><p>مهارات تساعد أصحاب المهن على النمو.</p></article><article class='ac-field'><div class='ac-field__ico'><i class='fa-solid fa-microchip'></i></div><h3>تقنية وذكاء اصطناعي</h3><p>أدوات العصر في خدمة المتعلم.</p></article><article class='ac-field'><div class='ac-field__ico'><i class='fa-solid fa-palette'></i></div><h3>تصميم وإبداع</h3><p>من الفكرة إلى التنفيذ.</p></article><article class='ac-field'><div class='ac-field__ico'><i class='fa-solid fa-heart-pulse'></i></div><h3>صحة وحياة</h3><p>معرفة تحسّن جودة الحياة.</p></article><article class='ac-field'><div class='ac-field__ico'><i class='fa-solid fa-graduation-cap'></i></div><h3>تعليم وتطوير</h3><p>لمن يعلّم ولمن يتطوّر.</p></article></div>
+    <div class='ac-fields__grid'><article class='ac-field'><div class='ac-field__ico'><i class='fa-solid fa-language'></i></div><h3>لغات</h3><p>نبدأ بها، وأولى دوراتنا فيها.</p><a href='programs/persian/'>شاهد دورة الفارسية</a></article><article class='ac-field'><div class='ac-field__ico'><i class='fa-solid fa-briefcase'></i></div><h3>أعمال وتسويق</h3><p>مهارات تساعد أصحاب المهن على النمو.</p><a target='_blank' rel='noopener noreferrer' href='https://wa.me/9647770300029?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AF%D9%88%D8%B1%D8%A9%20%D9%81%D9%8A%20%D9%85%D8%AC%D8%A7%D9%84%3A%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D9%88%D8%AA%D8%B3%D9%88%D9%8A%D9%82'>أريد دورة هنا</a></article><article class='ac-field'><div class='ac-field__ico'><i class='fa-solid fa-microchip'></i></div><h3>تقنية وذكاء اصطناعي</h3><p>أدوات العصر في خدمة المتعلم.</p><a target='_blank' rel='noopener noreferrer' href='https://wa.me/9647770300029?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AF%D9%88%D8%B1%D8%A9%20%D9%81%D9%8A%20%D9%85%D8%AC%D8%A7%D9%84%3A%20%D8%AA%D9%82%D9%86%D9%8A%D8%A9%20%D9%88%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A'>أريد دورة هنا</a></article><article class='ac-field'><div class='ac-field__ico'><i class='fa-solid fa-palette'></i></div><h3>تصميم وإبداع</h3><p>من الفكرة إلى التنفيذ.</p><a target='_blank' rel='noopener noreferrer' href='https://wa.me/9647770300029?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AF%D9%88%D8%B1%D8%A9%20%D9%81%D9%8A%20%D9%85%D8%AC%D8%A7%D9%84%3A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%88%D8%A5%D8%A8%D8%AF%D8%A7%D8%B9'>أريد دورة هنا</a></article><article class='ac-field'><div class='ac-field__ico'><i class='fa-solid fa-heart-pulse'></i></div><h3>صحة وحياة</h3><p>معرفة تحسّن جودة الحياة.</p><a target='_blank' rel='noopener noreferrer' href='https://wa.me/9647770300029?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AF%D9%88%D8%B1%D8%A9%20%D9%81%D9%8A%20%D9%85%D8%AC%D8%A7%D9%84%3A%20%D8%B5%D8%AD%D8%A9%20%D9%88%D8%AD%D9%8A%D8%A7%D8%A9'>أريد دورة هنا</a></article><article class='ac-field'><div class='ac-field__ico'><i class='fa-solid fa-graduation-cap'></i></div><h3>تعليم وتطوير</h3><p>لمن يعلّم ولمن يتطوّر.</p><a target='_blank' rel='noopener noreferrer' href='https://wa.me/9647770300029?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AF%D9%88%D8%B1%D8%A9%20%D9%81%D9%8A%20%D9%85%D8%AC%D8%A7%D9%84%3A%20%D8%AA%D8%B9%D9%84%D9%8A%D9%85%20%D9%88%D8%AA%D8%B7%D9%88%D9%8A%D8%B1'>أريد دورة هنا</a></article></div>
     <p class='ac-fields__note'>هل أنت مدرّب أو مختص في أحد هذه المجالات؟ <a href='#contact'>تواصل معنا لنشر دورتك في أكاديمية نمو.</a></p>
   </div>
 </section>
+<section id='word-game' class='wg' data-word-game data-link='programs/persian/' aria-label='لعبة الكلمات الفارسية'></section>
 <section id='courses' class='section section-light ac-courses'>
   <div class='container'>
-    <div class='section-title'><span>AVAILABLE NOW</span><h2>الدورات المتاحة حالياً</h2></div>
+    <div class='section-title'><span>PRE-REGISTRATION</span><h2>دورتنا الأولى: التسجيل المسبق مفتوح</h2></div>
     <article class='ac-course'>
       <div class='ac-course__media'><img src='assets/images/zahraa-instructor.png' alt='الأستاذة زهراء سعد أحمد' loading='lazy'></div>
       <div class='ac-course__body'>
         <span class='ac-tag'>أولى دورات الأكاديمية</span>
         <h3>دورة اللغة الفارسية</h3>
         <p class='ac-by'>مع الأستاذة زهراء سعد أحمد</p>
-        <p>من الحروف الأولى إلى المحادثة اليومية، بدروس مسجّلة وكتيبات مصوّرة «رفيقك في السفر» ومقاطع تعريفية مجانية.</p>
+        <p>من الحروف الأولى إلى المحادثة اليومية، في 70 درساً مسجّلاً، مع ملازم مطبوعة تصلك إلى باب بيتك. تبدأ الأسعار من 190,000 دينار.</p>
         <div class='ac-course__btns'>
           <a class='ac-btn ac-btn--gold' href='programs/persian/'>اكتشف الدورة</a>
           <a class='ac-btn ac-btn--ghost' href='programs.html'>كل الدورات</a>
@@ -402,7 +404,7 @@
     <div class='section-title'><span>HOW IT WORKS</span><h2>كيف تعمل الأكاديمية</h2></div>
     <ol class='ac-steps'>
       <li><b>1</b><h3>اختر دورتك</h3><p>تصفّح الدورات المتاحة واقرأ التفاصيل والمدرّب.</p></li>
-      <li><b>2</b><h3>اشترك عبر واتساب</h3><p>راسلنا، ويصلك كود الدخول إلى المنصة.</p></li>
+      <li><b>2</b><h3>سجّل وادفع عند الاستلام</h3><p>تصلك الملازم مع كارت فيه كود تفعيل دورتك، وتدفع لمندوب التوصيل.</p></li>
       <li><b>3</b><h3>تعلّم وتابع تقدّمك</h3><p>شاهد دروسك من هاتفك أو حاسوبك، وتابع ما أنجزته.</p></li>
     </ol>
   </div>
@@ -415,10 +417,10 @@
       <article class='feature-card plat-card'>
         <div class='plat-card__icon'><i class='fa-solid fa-graduation-cap'></i></div>
         <h3>للطلاب: سجّل في دورة</h3>
-        <p>اطلب الاشتراك عبر واتساب، ويصلك كود الدخول لتبدأ التعلم من الدرس الأول في منطقة الطالب.</p>
+        <p>سجّل مسبقاً، ويصلك مع الملازم كارت فيه كود التفعيل لتبدأ من الدرس الأول في منطقة الطالب.</p>
         <div class='plat-card__actions'>
           <a class='plat-btn plat-btn--gold' href='app/'><i class='fa-solid fa-right-to-bracket'></i><span>ادخل المنصة</span></a>
-          <button type='button' class='plat-btn plat-btn--ghost js-open-registration' data-program='منصة أكاديمية نمو'><span>اطلب الاشتراك</span></button>
+          <button type='button' class='plat-btn plat-btn--ghost js-open-registration' data-program='منصة أكاديمية نمو'><span>سجّل مسبقاً</span></button>
         </div>
       </article>
       <article class='feature-card plat-card plat-card--feature'>
@@ -480,9 +482,9 @@
   <div class='container'>
     <div class='section-title'><span>FAQ</span><h2>الأسئلة الشائعة</h2><p>إجابات سريعة ومباشرة على أكثر الاستفسارات تكراراً.</p></div>
     <div class='faq-list'>
-      <details class='faq-item'><summary>كيف يمكنني البدء في الدورة بعد الاشتراك؟</summary><div class='faq-item__answer'><p>بعد إتمام التسجيل عبر الواتساب، يتم تزويدك مباشرة بكافة الروابط والحقيبة التعليمية والوصول للمنصة فوراً.</p></div></details>
+      <details class='faq-item'><summary>كيف يمكنني البدء في الدورة بعد الاشتراك؟</summary><div class='faq-item__answer'><p>التسجيل المسبق مفتوح الآن. عند افتتاح الدورة تصلك الملازم مع كارت فيه كود التفعيل، تدخله في المنصة وتبدأ من الدرس الأول.</p></div></details>
       <details class='faq-item'><summary>هل المحتوى متاح في أي وقت؟</summary><div class='faq-item__answer'><p>نعم، جميع المحاضرات مسجلة بجودة عالية ومتاحة للمشاهدة والمراجعة بالوقت الذي يناسبك مع وصول دائم.</p></div></details>
-      <details class='faq-item'><summary>هل توجد كتب أو مصادر مرفقة؟</summary><div class='faq-item__answer'><p>نعم، تشتمل البرامج على كتب تدريبية تفاعلية وقواميس صوتية عبر رمز QR مدعومة بالكامل.</p></div></details>
+      <details class='faq-item'><summary>هل توجد كتب أو مصادر مرفقة؟</summary><div class='faq-item__answer'><p>نعم. مع الباقة الذهبية ملزمة المحادثة، ومع الباقة الشاملة الماسية ملزمتا المحادثة والقواعد. تصلك مطبوعة مع التوصيل.</p></div></details>
     </div>
   </div>
 </section>
@@ -504,11 +506,12 @@
 </section>
 </main>
 <footer class='site-footer'><div class='site-footer__container'><p>© <span data-current-year></span> NEMMO Academy. جميع الحقوق محفوظة.</p><a href='programs.html'>الدورات التعليمية</a><a href='app/'>منصة الطلاب</a></div></footer>
-<div class='registration-modal' id='registrationModal' aria-hidden='true'><div class='registration-modal__overlay js-close-registration'></div><div class='registration-modal__dialog' role='dialog' aria-modal='true' aria-labelledby='registrationModalTitle'><button type='button' class='registration-modal__close js-close-registration' aria-label='إغلاق'><i data-lucide='x'></i></button><div class='registration-modal__header'><span class='registration-modal__eyebrow'>REGISTRATION</span><h2 id='registrationModalTitle'>أكمل تسجيلك</h2><p>أدخل بياناتك وسيتواصل معك فريق المبيعات عبر واتساب لتأكيد التسجيل.</p></div><form id='registrationForm' class='registration-form' novalidate><div class='form-group'><label for='registrationName'>الاسم الثلاثي</label><input type='text' id='registrationName' name='name' placeholder='أدخل الاسم الثلاثي' autocomplete='name' required></div><div class='form-group'><label for='registrationPhone'>رقم الهاتف</label><input type='tel' id='registrationPhone' name='phone' placeholder='07XXXXXXXXX' autocomplete='tel' required></div><div class='form-group'><label for='registrationGovernorate'>المحافظة</label><select id='registrationGovernorate' name='governorate' required><option value=''>اختر المحافظة</option><option value='بغداد'>بغداد</option><option value='الأنبار'>الأنبار</option><option value='بابل'>بابل</option><option value='البصرة'>البصرة</option><option value='ذي قار'>ذي قار</option><option value='القادسية'>القادسية</option><option value='كربلاء'>كربلاء</option><option value='كركوك'>كركوك</option><option value='ميسان'>ميسان</option><option value='المثنى'>المثنى</option><option value='النجف'>النجف</option><option value='نينوى'>نينوى</option><option value='ديالى'>ديالى</option><option value='صلاح الدين'>صلاح الدين</option><option value='السليمانية'>السليمانية</option><option value='دهوك'>دهوك</option><option value='أربيل'>أربيل</option><option value='واسط'>واسط</option></select></div><div class='form-group'><label for='registrationAddress'>العنوان الكامل</label><textarea id='registrationAddress' name='address' rows='2' placeholder='أدخل العنوان الكامل' autocomplete='street-address' required></textarea></div><div class='form-group'><label for='registrationProgram'>البرنامج</label><select id='registrationProgram' name='program' required><option value=''>اختر البرنامج</option><option value='برنامج اللغة الفارسية'>برنامج اللغة الفارسية</option></select></div><div class='form-group is-hidden' id='trackGroup'><label for='registrationTrack'>اختر المسار التعليمي</label><select id='registrationTrack' name='track'><option value=''>اختر المسار المناسب</option><option value='باقة الأساسيات'>باقة الأساسيات</option><option value='باقة التواصل اليومي'>باقة التواصل اليومي</option><option value='باقة السياحة والسفر'>باقة السياحة والسفر</option><option value='باقة التجارة العامة'>باقة التجارة العامة</option><option value='باقة الزوار والمواكب'>باقة الزوار والمواكب</option><option value='باقة VIP الشاملة'>باقة VIP الشاملة</option></select></div><p id='registrationError' class='registration-form__error' role='alert' aria-live='polite'></p><button type='submit' class='btn btn-primary registration-form__submit'><i data-lucide='send'></i>إرسال الطلب عبر واتساب</button></form></div></div>
-<div class='registration-modal' id='packageDetailsModal' aria-hidden='true'><div class='registration-modal__overlay js-close-pkg-modal'></div><div class='registration-modal__dialog' role='dialog' aria-modal='true' aria-labelledby='packageDetailsTitle'><button type='button' class='registration-modal__close js-close-pkg-modal' aria-label='إغلاق'><i data-lucide='x'></i></button><div class='registration-modal__header'><span class='registration-modal__eyebrow'>PACKAGE DETAILS</span><h2 id='packageDetailsTitle'>تفاصيل الباقة</h2><p id='modalDescription'></p></div><div class='modal-body'><div class='modal-outcome-box'><strong class='modal-outcome-box__label'>النتيجة المباشرة:</strong><p id='modalOutcome' class='modal-outcome-box__text'></p></div><h4 class='modal-body__heading'>المحاور والدروس المتضمنة:</h4><ul id='modalTopicsList' class='pkg-card-v3__checklist modal-topics-list'></ul><button type='button' class='btn btn-pkg-gold js-open-registration' id='modalSubscribeBtn' data-program='برنامج اللغة الفارسية' style='width:100%;'>اشترك في هذه الباقة الآن</button></div></div></div>
+<div class='registration-modal' id='registrationModal' aria-hidden='true'><div class='registration-modal__overlay js-close-registration'></div><div class='registration-modal__dialog' role='dialog' aria-modal='true' aria-labelledby='registrationModalTitle'><button type='button' class='registration-modal__close js-close-registration' aria-label='إغلاق'><i data-lucide='x'></i></button><div class='registration-modal__header'><span class='registration-modal__eyebrow'>REGISTRATION</span><h2 id='registrationModalTitle'>التسجيل المسبق</h2><p>أدخل بياناتك، ويتواصل معك فريق المبيعات عبر واتساب لحجز مكانك. لا تدفع شيئاً الآن.</p></div><form id='registrationForm' class='registration-form' novalidate><div class='form-group'><label for='registrationName'>الاسم الثلاثي</label><input type='text' id='registrationName' name='name' placeholder='أدخل الاسم الثلاثي' autocomplete='name' required></div><div class='form-group'><label for='registrationPhone'>رقم الهاتف</label><input type='tel' id='registrationPhone' name='phone' placeholder='07XXXXXXXXX' autocomplete='tel' required></div><div class='form-group'><label for='registrationGovernorate'>المحافظة</label><select id='registrationGovernorate' name='governorate' required><option value=''>اختر المحافظة</option><option value='بغداد'>بغداد</option><option value='الأنبار'>الأنبار</option><option value='بابل'>بابل</option><option value='البصرة'>البصرة</option><option value='ذي قار'>ذي قار</option><option value='القادسية'>القادسية</option><option value='كربلاء'>كربلاء</option><option value='كركوك'>كركوك</option><option value='ميسان'>ميسان</option><option value='المثنى'>المثنى</option><option value='النجف'>النجف</option><option value='نينوى'>نينوى</option><option value='ديالى'>ديالى</option><option value='صلاح الدين'>صلاح الدين</option><option value='السليمانية'>السليمانية</option><option value='دهوك'>دهوك</option><option value='أربيل'>أربيل</option><option value='واسط'>واسط</option></select></div><div class='form-group'><label for='registrationAddress'>العنوان الكامل</label><textarea id='registrationAddress' name='address' rows='2' placeholder='أدخل العنوان الكامل' autocomplete='street-address' required></textarea></div><div class='form-group'><label for='registrationProgram'>البرنامج</label><select id='registrationProgram' name='program' required><option value=''>اختر البرنامج</option><option value='برنامج اللغة الفارسية'>برنامج اللغة الفارسية</option></select></div><div class='form-group is-hidden' id='trackGroup'><label for='registrationTrack'>اختر الباقة</label><select id='registrationTrack' name='track'><option value=''>اختر الباقة</option><option value='الباقة الذهبية'>الباقة الذهبية (190,000 دينار)</option><option value='الباقة الشاملة الماسية'>الباقة الشاملة الماسية (290,000 دينار)</option></select></div><p id='registrationError' class='registration-form__error' role='alert' aria-live='polite'></p><button type='submit' class='btn btn-primary registration-form__submit'><i data-lucide='send'></i>إرسال الطلب عبر واتساب</button></form></div></div>
 <div class='cert-lightbox' id='certLightbox' aria-hidden='true'><div class='cert-lightbox__backdrop js-close-cert'></div><div class='cert-lightbox__content' role='dialog' aria-modal='true'><button type='button' class='cert-lightbox__close js-close-cert' aria-label='إغلاق'><i data-lucide='x'></i></button><div class='cert-lightbox__body'><div class='cert-zoom-container' id='certZoomContainer'><img id='certLightboxImg' src='' alt='وثيقة معتمدة'></div><div class='cert-lightbox__footer'><p class='cert-lightbox__caption' id='certLightboxCaption'></p><span class='cert-zoom-hint'><i data-lucide='zoom-in'></i> اضغط على الصورة للتكبير / التصغير</span></div></div></div></div>
 <script src='https://unpkg.com/lucide@latest'></script>
 <script src='assets/js/main.js'></script>
+<script src='assets/js/word-game.js'></script>
+<script src='assets/js/alive.js'></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
   if(typeof lucide!=='undefined'){lucide.createIcons();}

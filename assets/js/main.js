@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (navList) {
             const ctaItem = document.createElement('li');
             ctaItem.className = 'site-nav__cta';
-            ctaItem.innerHTML = "<button type='button' class='btn btn-hero-gold js-open-registration' data-program='عام - أكاديمية نُمو'><i class='fa-solid fa-user-plus'></i><span>اشترك الآن</span></button>";
+            ctaItem.innerHTML = "<button type='button' class='btn btn-hero-gold js-open-registration' data-program='عام - أكاديمية نُمو'><i class='fa-solid fa-user-plus'></i><span>سجّل مسبقاً</span></button>";
             navList.appendChild(ctaItem);
         }
     }
@@ -193,6 +193,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const trackGroup = document.getElementById('trackGroup');
     const trackSelect = document.getElementById('registrationTrack');
 
+    let selectedInterest = '';
     const openRegistrationBtns = document.querySelectorAll('.js-open-registration, .js-open-modal, [data-registration-open]');
     const closeRegistrationBtns = document.querySelectorAll('.js-close-registration, [data-modal-close]');
 
@@ -311,6 +312,7 @@ document.addEventListener('DOMContentLoaded', function () {
             e.preventDefault();
             const program = this.getAttribute('data-program') || this.dataset.program || '';
             const track = this.getAttribute('data-track') || this.dataset.track || '';
+            selectedInterest = this.getAttribute('data-interest') || '';
             openRegistrationModal(program, track, this);
         });
     });
@@ -348,7 +350,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (!name || !phone || !governorate || !address || !program || (!trackGroup?.classList.contains('is-hidden') && !track)) {
                 if (errorMsg) {
-                    errorMsg.textContent = 'يرجى ملء كافة الحقول واختيار المسار المطلوب.';
+                    errorMsg.textContent = 'يرجى ملء كافة الحقول واختيار الباقة.';
                     errorMsg.style.display = 'block';
                 }
                 return;
@@ -373,7 +375,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const timeString = now.toLocaleString('ar-IQ', { dateStyle: 'short', timeStyle: 'short' });
             const userDevice = /Android/i.test(navigator.userAgent) ? 'Android' : /iPhone|iPad/i.test(navigator.userAgent) ? 'iOS' : 'Desktop';
 
-            let whatsappMessage = `طلب تسجيل جديد - NEMMO Academy 🎓\n` +
+            let whatsappMessage = `طلب تسجيل مسبق - NEMMO Academy 🎓\n` +
                                   `⏰ وقت الطلب: ${timeString} (${userDevice})\n` +
                                   `━━━━━━━━━━━━━━━━━━\n` +
                                   `👤 الاسم: ${name}\n` +
@@ -383,7 +385,10 @@ document.addEventListener('DOMContentLoaded', function () {
                                   `📚 البرنامج: ${program}\n`;
 
             if (track && track !== 'عام') {
-                whatsappMessage += `🎯 المسار: ${track}\n`;
+                whatsappMessage += `🎯 الباقة: ${track}\n`;
+            }
+            if (selectedInterest) {
+                whatsappMessage += `✨ الاهتمام: ${selectedInterest}\n`;
             }
 
             const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
@@ -394,90 +399,6 @@ document.addEventListener('DOMContentLoaded', function () {
             closeRegistrationModal();
         });
     }
-
-    /* ------------------------------
-       Persian package details modal
-    ------------------------------ */
-    const pkgModal = document.getElementById('packageDetailsModal');
-    const openPkgBtns = document.querySelectorAll('.js-open-pkg-modal');
-    const closePkgBtns = document.querySelectorAll('.js-close-pkg-modal');
-    const modalTitle = document.getElementById('packageDetailsTitle');
-    const modalDescription = document.getElementById('modalDescription');
-    const modalOutcome = document.getElementById('modalOutcome');
-    const modalTopicsList = document.getElementById('modalTopicsList');
-    const modalSubscribeBtn = document.getElementById('modalSubscribeBtn');
-
-    const packagesData = {
-        '1': { title: 'باقة الأساسيات', desc: 'لمن يريد بدء تعلم الفارسية من الصفر بطريقة منهجية وصحيحة.', outcome: 'تأسيس الطالب للانتقال إلى مستويات أعلى، والقدرة على قراءة وكتابة الجمل الأساسية بنطق سليم.', topics: ['الحروف والنطق ومخارج الأصوات الفارسية.', 'تركيب الكلمات وبناء الجمل البسيطة.', 'قواعد تصريف الأفعال في الحاضر والماضي.', 'الأرقام والأيام والتعريف بالنفس.'] },
-        '2': { title: 'باقة التواصل اليومي', desc: 'لمن هدفه التحدث بالفارسية واستخدامها في المحادثات والحياة اليومية.', outcome: 'تكوين الجمل والتحدث بطلاقة وثقة في كافة مواقف التواصل الاجتماعي.', topics: ['المحادثات في الأسواق والمطاعم والأماكن العامة.', 'العبارات والاصطلاحات الشائعة عند الإيرانيين.', 'فهم اللهجة العامية والرد السريع بدون تردد.', 'التعبير عن المشاعر والآراء والاحتياجات اليومية.'] },
-        '3': { title: 'باقة السياحة والسفر', desc: 'لمن يحتاج اللغة أثناء السفر والرحلات العلاجية أو السياحية إلى إيران.', outcome: 'الاستقلالية التامة في السفر وإدارة كافة الإجراءات بدون الحاجة إلى مترجم.', topics: ['محادثات المطارات، سيارات الأجرة، والفنادق.', 'المصطلحات الطبية والمستشفيات وشرح الأعراض.', 'التسوق والمفاصلة بالأسعار والصرافة.', 'إرشادات الطرق والتنقل بين المدن.'] },
-        '4': { title: 'باقة التجارة العامة', desc: 'لأصحاب الأعمال والتجار ومن يحتاج الفارسية في الاستيراد والتصدير.', outcome: 'إتقان لغة المال والتفاوض التجاري والتعامل الاحترافي مع الشركات والموردين.', topics: ['المصطلحات التجارية، العقود، والمراسلات الرسمية.', 'محادثات التفاوض على الأسعار وشروط الدفع والشحن.', 'التواصل عبر الواتساب والإيميل مع الشركات الإيرانية.', 'إدارة الجلسات والاجتماعات التجارية.'] },
-        '5': { title: 'باقة التعليم والدراسة', desc: 'للطلاب والباحثين الراغبين بالدراسة في الجامعات الإيرانية.', outcome: 'القدرة على استيعاب المحاضرات، وكتابة البحوث، والتواصل الأكاديمي الممتاز.', topics: ['المصطلحات الأكاديمية والجامعية المشتركة.', 'فهم المحاضرات التخصصية وتلخيص الدروس.', 'مخاطبة الأساتذة والعمادات وكتابة الرسائل الأكاديمية.', 'التعامل مع بيئة السكن والأنشطة الطلابية.'] },
-        '6': { title: 'باقة الزوار والمواكب', desc: 'لخدمة الزوار وأصحاب المواكب للتواصل المباشر مع الزائرين الإيرانيين.', outcome: 'إدارة مواقف الاستقبال والضيافة والتوجيه والإرشاد اليومي بكل سلاسة ويسر.', topics: ['عبارات الترحيب، الضيافة، وتلبية احتياجات الزائر.', 'توجيه الطرق، الإسعافات الأولية، ومساعدة المفقودين.', 'الحوارات الدينية والشعائرية والتنظيمية.', 'المحادثات السريعة والمباشرة في المواكب الحسينية.'] },
-        'vip': { title: 'باقة VIP الشاملة', desc: 'الحل المتكامل الشامل لجميع المستويات والتخصصات في مكان واحد.', outcome: 'إتقان شامل للغة الفارسية في المحادثة، السياحة، التجارة، والدراسة.', topics: ['الوصول لكافة المحاضرات الـ 70 والمسارات الستة بالكامل.', 'الملازم المطبوعة مع التوصيل المجاني.', 'متابعة واستشارات فردية مع الأستاذة زهراء لمدة 6 أشهر.', 'خدمة مخصصة للمشتركين في الباقة الشاملة.'] }
-    };
-
-    function renderPackageData(data) {
-        if (modalTitle) modalTitle.textContent = data.title;
-        if (modalDescription) modalDescription.textContent = data.desc;
-        if (modalOutcome) modalOutcome.textContent = data.outcome;
-        if (modalTopicsList) {
-            modalTopicsList.innerHTML = '';
-            data.topics.forEach(topic => {
-                const li = document.createElement('li');
-                li.innerHTML = `<i data-lucide="check"></i> ${topic}`;
-                modalTopicsList.appendChild(li);
-            });
-        }
-        if (modalSubscribeBtn) {
-            modalSubscribeBtn.setAttribute('data-track', data.title);
-            modalSubscribeBtn.setAttribute('data-program', 'برنامج اللغة الفارسية');
-        }
-        if (typeof lucide !== 'undefined') lucide.createIcons();
-    }
-
-    function openPackageModal(pkgId) {
-        if (!pkgModal) return;
-        const data = packagesData[pkgId];
-        if (!data) return;
-        renderPackageData(data);
-        pkgModal.classList.add('is-open');
-        pkgModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closePackageModal() {
-        if (!pkgModal) return;
-        pkgModal.classList.remove('is-open');
-        pkgModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-    }
-
-    openPkgBtns.forEach(btn => {
-        btn.addEventListener('click', function (e) {
-            e.preventDefault();
-            openPackageModal(this.getAttribute('data-pkg-id'));
-        });
-    });
-
-    closePkgBtns.forEach(btn => {
-        btn.addEventListener('click', function (e) {
-            e.preventDefault();
-            closePackageModal();
-        });
-    });
-
-    if (pkgModal) {
-        pkgModal.addEventListener('click', function (e) {
-            if (e.target === pkgModal || e.target.classList.contains('registration-modal__overlay')) {
-                closePackageModal();
-            }
-        });
-    }
-
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closePackageModal();
-    });
 
     /* ------------------------------
        Certificate lightbox

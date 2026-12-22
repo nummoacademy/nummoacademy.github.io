@@ -358,6 +358,37 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
 .toast{position:fixed;inset-inline:0;bottom:max(22px,env(safe-area-inset-bottom,0px));margin-inline:auto;width:max-content;max-width:calc(100% - 32px);z-index:500;background:var(--shell);color:#fff;border:1px solid var(--shell-line);border-radius:999px;padding:.7em 1.5em;font-size:.95rem;box-shadow:0 16px 40px rgba(0,0,0,.35);transition:opacity .3s,transform .3s}
 .toast:not(.on){opacity:0;transform:translateY(12px);pointer-events:none}
 
+/* لعبة الكلمات بألوان المنصة */
+main .wg{--wg-bg:#04202F;--wg-ink:var(--shell-fg);--wg-mute:var(--shell-fg-2);--wg-gold:#F0A23B;--wg-on:#062B3F}
+main .wg h2{font-weight:400}
+.phrase .fa{transition:none}.phrase .tr{text-align:end}.phrase .ar{align-self:end}.phrase .tr{align-self:start}
+/* الباقات */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:940px}
+.plan{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:clamp(22px,3.4vw,36px);border-radius:26px;background:var(--surface);border:1px solid var(--line)}
+.plan h3{font-size:1.8rem}.plan>p{color:var(--fg-2)}
+.plan .plan-p{margin:14px 0 18px;color:var(--fg)}.plan-p b{font-family:var(--f-display);font-weight:400;font-size:clamp(2.6rem,5vw,3.4rem);line-height:1;margin-inline-end:.15em}
+.plan ul{list-style:none;margin:0 0 24px;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
+.plan li{display:flex;gap:10px}.plan li svg{width:18px;height:18px;margin-top:.4em;flex:none;color:var(--accent-text)}
+.plan .btn{margin-top:auto;white-space:normal}
+.plan--best{background:linear-gradient(150deg,#0C5578,var(--shell) 65%);color:var(--shell-fg);border-color:var(--accent)}
+.plan--best>p{color:var(--shell-fg-2)}.plan--best .plan-p{color:var(--shell-fg)}.plan--best .plan-p b,.plan--best li svg{color:#F0A23B}.plan--best ul{border-color:var(--shell-line)}
+.plan--best::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(105deg,transparent 44%,rgba(255,255,255,.18) 50%,transparent 56%);transform:translateX(60%);pointer-events:none}
+.al .plan--best.in::after{animation:glint 1.5s .35s both}
+@keyframes glint{to{transform:translateX(-60%)}}
+@media(max-width:760px){.plans{grid-template-columns:1fr}.plan--best{order:-1}}
+/* حركة */
+.al .sec-head h2{clip-path:inset(-20% -2% -20% 102%)}
+.al .sec-head.in h2{clip-path:inset(-20% -2% -20% -2%);transition:clip-path 1.1s cubic-bezier(.55,.1,.3,1)}
+.al .steps li::before{transform:scale(.4);opacity:.3}
+.al .steps.in li::before{transform:none;opacity:1;transition:transform .5s cubic-bezier(.2,1.6,.4,1),opacity .3s}
+.al .steps.in li:nth-child(2)::before{transition-delay:.25s}.al .steps.in li:nth-child(3)::before{transition-delay:.5s}.al .steps.in li:nth-child(4)::before{transition-delay:.75s}
+.al .course-art .hexpic{transform:rotate(-14deg) scale(.86)}.al .course-art.in .hexpic{transform:none;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+.ring{transition:--p .9s cubic-bezier(.2,.8,.2,1)}
+.spark{position:fixed;z-index:600;width:12px;height:14px;background:var(--accent);clip-path:var(--hex);pointer-events:none}
+.hdr{view-transition-name:hdr}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -371,6 +402,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
 .ac-note{text-align:center;margin-top:22px;color:var(--fg-2)}.ac-note a{color:var(--accent-text);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:560px){.ac-person{flex-direction:column;text-align:center}}
 </style>
+<link rel="stylesheet" href="../assets/css/word-game.css">
 
 <div id="app" dir="rtl" lang="ar">
 
@@ -403,14 +435,14 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <a class="pill" data-go="courses" href="#courses"><i>الآن</i> دورة اللغة الفارسية متاحة</a>
+        <a class="pill" data-go="courses" href="#courses"><i>جديد</i> التسجيل المسبق في الفارسية مفتوح</a>
         <h1>نتعلّم اليوم… لنصنع فرص الغد</h1>
         <p class="lead">أكاديمية ناشئة تقدّم دورات تعليمية وتدريبية عملية على يد مدرّبين مختصين. ادخل المنصة، تابع دروسك، وانمُ بمهاراتك خطوة بعد خطوة.</p>
         <div class="cta-row">
           <button class="btn btn-accent" data-go="courses">تصفّح الدورات</button>
           <button class="btn btn-ghost" data-login>دخول الطلاب</button>
         </div>
-        <ul class="facts"><li><b>1</b><span>دورة متاحة الآن</span></li><li><b>أونلاين</b><span>تعلّم من أي مكان</span></li><li><b>جوال وحاسوب</b><span>ثبّت المنصة كتطبيق</span></li></ul>
+        <ul class="facts"><li><b>70</b><span>درساً في دورتنا الأولى</span></li><li><b>أونلاين</b><span>تعلّم من أي مكان</span></li><li><b>جوال وحاسوب</b><span>ثبّت المنصة كتطبيق</span></li></ul>
       </div>
       <div class="hero-visual">
         <div class="hexbox">
@@ -418,10 +450,12 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
           <div class="hex-pic ac-pic"><svg class="ac-cap" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M60 22 8 46l52 24 52-24z"/><path d="M28 58v22c0 8 15 16 32 16s32-8 32-16V58"/><path d="M112 46v32"/></svg><img src="img/academy-hero.jpg" alt="" onerror="this.remove()"></div>
         </div>
         <div class="chip c1" id="acChip1"></div>
-        <div class="chip c2" id="acChip2"></div>
+        <div class="phrase" id="phrase" aria-hidden="true"></div>
       </div>
     </div>
   </section>
+
+  <section id="word-game" class="wg" data-word-game data-link="@plans" aria-label="لعبة الكلمات الفارسية"></section>
 
   <section class="sec" id="fields">
     <div class="wrap">
@@ -434,7 +468,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
     <div class="wrap">
       <div class="sec-head">
         <h2>دورات الأكاديمية</h2>
-        <p>دورتنا الأولى متاحة الآن، وتتسع المنصة لدورات المدرّبين الذين ينضمون إلينا.</p>
+        <p>التسجيل المسبق في دورتنا الأولى مفتوح، وتتسع المنصة لدورات المدرّبين الذين ينضمون إلينا.</p>
       </div>
       <div class="courses" id="courseList"></div>
     </div>
@@ -498,6 +532,12 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
       </aside>
     </div>
   </section>
+  <section class="sec" id="plans">
+    <div class="wrap">
+      <div class="sec-head"><h2>باقتان، والدفع عند الاستلام</h2></div>
+      <div class="plans" id="planList"></div>
+    </div>
+  </section>
   <section class="sec">
     <div class="wrap">
       <div class="sec-head"><h2>محتوى الدورة</h2><p id="sylSub"></p></div>
@@ -506,7 +546,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
   </section>
   <section class="sec">
     <div class="wrap"><div class="cta">
-      <h2>ومعها باقة «رفيقك في السفر»: 14 كتيباً للمواقف الحقيقية</h2>
+      <h2>قريباً، وتُباع وحدها: «رفيقك في السفر»، 14 كتيباً لمواقف السفر</h2>
       <button class="btn btn-accent" data-go="booklets">استعرض الأغلفة</button>
     </div></div>
   </section>
@@ -534,7 +574,6 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
       <div class="cf-cap" aria-live="polite"><h3 id="capT"></h3><p id="capN"></p></div>
       <div class="dots" id="dots"></div>
       <div class="buy">
-        <a class="btn btn-accent" id="buyBtn" target="_blank" rel="noopener"></a>
         <small>اضغط على أي غلاف لتكبيره، أو اسحب للتنقل</small>
       </div>
     </div>
@@ -630,16 +669,16 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
   <button class="icon-btn lp" id="lbP" aria-label="السابق"></button>
   <button class="icon-btn ln" id="lbN" aria-label="التالي"></button>
   <img class="lb-img" id="lbImg" alt="">
-  <div class="lb-bar"><b id="lbT"></b><span id="lbC" style="color:var(--shell-fg-2)"></span><a class="btn btn-accent btn-sm" id="lbBuy" target="_blank" rel="noopener"></a></div>
+  <div class="lb-bar"><b id="lbT"></b><span id="lbC" style="color:var(--shell-fg-2)"></span></div>
 </div>
 <div class="ov" id="loginOv" hidden role="dialog" aria-modal="true" aria-labelledby="loginH">
   <form class="modal" id="loginForm" autocomplete="off">
     <button type="button" class="icon-btn xx" id="loginX" aria-label="إغلاق"></button>
     <h2 id="loginH">دخول الطلاب</h2>
-    <p>أدخل كود الاشتراك الذي وصلك بعد التسجيل.</p>
+    <p>أدخل كود التفعيل المكتوب على الكارت الذي وصلك مع الملازم.</p>
     <label for="sname">اسمك</label>
     <input id="sname" name="sname" type="text" placeholder="الاسم الأول" maxlength="40">
-    <label for="scode">كود الاشتراك</label>
+    <label for="scode">كود التفعيل</label>
     <input id="scode" name="scode" type="text" placeholder="مثال: NEMMO-0000" dir="ltr" style="text-align:start" required>
     <div class="err" id="loginErr" role="alert"></div>
     <button class="btn btn-accent" type="submit">دخول</button>
@@ -652,6 +691,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-hei
 <div class="toast" id="toast" role="status"></div>
 </div>
 
+<script src="../assets/js/word-game.js"></script>
 <script>
 (function(){
 'use strict';
@@ -663,12 +703,10 @@ const CONFIG = {
   embedVideos: true,                   // التشغيل داخل المنصة (يعمل لأن المنصة على موقع الأكاديمية نفسه)
   demoHint: false,                     // أظهر كود التجربة في نافذة الدخول (للاختبار فقط)
   codes: ['NEMMO2024'],                // أكواد الطلاب (حماية مبدئية في المتصفح فقط)
-  bookletsBadge: 'الباقة الكاملة · 14 كتيباً',
+  bookletsBadge: 'قريباً',
   bookletsTitle: 'رفيقك في السفر',
-  bookletsSub: 'محادثات فارسية جاهزة لكل موقف تواجهه في رحلتك: من المطار إلى المغادرة.',
-  buyText: 'اطلب الباقة الآن عبر واتساب',
-  buyMsg: 'السلام عليكم، أرغب بطلب باقة كتيبات (رفيقك في السفر) من أكاديمية نمو',
-  enrollMsg: 'السلام عليكم، أرغب بالاشتراك في دورة اللغة الفارسية من أكاديمية نمو',
+  bookletsSub: 'محادثات فارسية جاهزة لكل موقف تواجهه في رحلتك، من المطار إلى المغادرة. 14 كتيباً تُباع وحدها، وتتوفر بعد طباعتها.',
+  enrollMsg: 'السلام عليكم، أرغب بالتسجيل المسبق في دورة اللغة الفارسية من أكاديمية نمو',
   askMsg: 'السلام عليكم، عندي سؤال عن درس في دورة اللغة الفارسية',
   teacherBio: 'تشرف الأستاذة زهراء سعد أحمد على دورة اللغة الفارسية في أكاديمية نمو، وتبني الدروس على مواقف حقيقية يحتاجها المسافر والتاجر والطالب العربي.',
   credentials: [
@@ -681,7 +719,7 @@ const CONFIG = {
 const COURSES = [
   {id:'persian', title:'دورة اللغة الفارسية', status:'open',
    tags:['تجارة','سياحة','دراسة'],
-   text:'من الحروف والأصوات إلى محادثات المطار والفندق والسوق والعيادة. دروس مسجلة وتمارين تفاعلية وكتيبات مصورة، بإشراف الأستاذة زهراء سعد أحمد.',
+   text:'من الحروف والأصوات إلى محادثات المطار والفندق والسوق والعيادة. 70 درساً مسجلاً مع ملازم مطبوعة، بإشراف الأستاذة زهراء سعد أحمد.',
    art:'img/zahraa-portrait.webp'}
 ];
 
@@ -736,20 +774,25 @@ const PHRASES = [
 
 const PILLARS = [
   {t:'دروس مسجلة بالفيديو', d:'شاهد الدرس في الوقت الذي يناسبك وأعده كما تشاء.', i:'play'},
-  {t:'تمارين تفاعلية', d:'طبّق ما تعلمته بعد كل درس وتابع تقدمك.', i:'pen'},
-  {t:'كتيبات مصورة', d:'محادثات جاهزة لمواقف السفر تحفظها في هاتفك.', i:'book'},
+  {t:'تقدّم تراه', d:'علّم كل درس أكملته، وشاهد نسبتك ترتفع.', i:'check'},
+  {t:'ملازم مطبوعة', d:'المحادثة والقواعد بين يديك، تصلك إلى باب البيت.', i:'book'},
   {t:'متابعة من المدرّبة', d:'اسأل عمّا يصعب عليك عبر واتساب.', i:'chat'}
+];
+const PLANS = [
+  {t:'الباقة الذهبية', p:190000, d:'لمن يريد أن يتحدث الفارسية بأقصر طريق.', l:['28 درساً مسجلاً','ملزمة المحادثة مطبوعة','متابعة مع المدرّبة 4 أشهر','توصيل مجاني']},
+  {t:'الباقة الشاملة الماسية', p:290000, best:true, d:'البرنامج كاملاً، من الحروف إلى الطلاقة.', l:['70 درساً مسجلاً','ملزمتا المحادثة والقواعد مطبوعتان','متابعة مع المدرّبة 6 أشهر','توصيل مجاني']}
 ];
 const STEPS = [
   {t:'اختر الدورة', d:'تصفّح الدورة وشاهد المقاطع المجانية.'},
-  {t:'اطلب الاشتراك', d:'اضغط الزر ليفتح واتساب برسالة جاهزة.'},
-  {t:'استلم كود الدخول', d:'يصلك كود الاشتراك بعد تأكيد الطلب.'},
-  {t:'ابدأ التعلم', d:'ادخل منطقة الطالب وابدأ من الدرس الأول.'}
+  {t:'سجّل مسبقاً', d:'اختر باقتك، ويفتح واتساب برسالة جاهزة.'},
+  {t:'استلم الملازم والكارت', d:'تدفع لمندوب التوصيل، وتجد كود التفعيل على الكارت.'},
+  {t:'فعّل وابدأ', d:'أدخل الكود، ثم ادخل منطقة الطالب وابدأ من الدرس الأول.'}
 ];
 const FAQ = [
-  {q:'كيف أشترك في الدورة؟', a:'اضغط «اطلب الاشتراك» ليفتح واتساب برسالة جاهزة. بعد تأكيد الطلب يصلك كود الدخول إلى منطقة الطالب.'},
+  {q:'كيف أشترك في الدورة؟', a:'اختر باقتك واضغط زر التسجيل ليفتح واتساب برسالة جاهزة. تصلك الملازم مع كارت فيه كود التفعيل، وتدفع عند الاستلام.'},
   {q:'هل أحتاج معرفة سابقة بالفارسية؟', a:'لا. تبدأ الدروس من الحروف والأصوات وتتدرج نحو المحادثات الواقعية.'},
-  {q:'هل الكتيبات جزء من الدورة؟', a:'الكتيبات إصدارات جديدة مرافقة للدورة، وتُطلب كباقة كاملة اسمها «رفيقك في السفر» من 14 كتيباً.'},
+  {q:'ما الفرق بين الباقتين؟', a:'الذهبية: 28 درساً وملزمة المحادثة ومتابعة 4 أشهر. الشاملة الماسية: 70 درساً وملزمتا المحادثة والقواعد ومتابعة 6 أشهر.'},
+  {q:'هل كتيبات «رفيقك في السفر» جزء من الدورة؟', a:'لا. هي 14 كتيباً تُباع وحدها لمن يسافر إلى إيران، وستتوفر قريباً.'},
   {q:'هل أستطيع الدراسة من الجوال؟', a:'نعم. المنصة مصممة لتعمل بشكل ممتاز على الهاتف والحاسوب.'}
 ];
 
@@ -801,14 +844,18 @@ $('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger'
 /* =====================================================================
    التنقل بين الواجهات
    ===================================================================== */
-let view='home';
+let view='home', ready=false;
 function show(v,after){
   if(v==='learn'&&!store.get('nemmo.session',null)){openLogin();return}
-  view=v;['home','persian','learn'].forEach(x=>$('#v-'+x).hidden=x!==v);
-  $('#nav').classList.remove('open');
-  if(v==='learn')renderLearn();
-  window.scrollTo({top:0,behavior:'auto'});
-  if(after)requestAnimationFrame(after);
+  const swap=()=>{
+    view=v;['home','persian','learn'].forEach(x=>$('#v-'+x).hidden=x!==v);
+    $('#nav').classList.remove('open');
+    if(v==='learn')renderLearn();
+    if(v==='persian')layout();
+    window.scrollTo({top:0,behavior:'instant'});
+  };
+  const then=()=>{if(after)requestAnimationFrame(after)};
+  if(ready&&!reduced&&document.startViewTransition){document.startViewTransition(swap).updateCallbackDone.then(then,then)}else{swap();then()}
 }
 function goSection(id){
   const run=()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})};
@@ -830,12 +877,11 @@ const lessonCount=LESSONS.length;
 function btnWa(el,txt,msg){el.href=wa(msg);el.innerHTML=IC.wa+`<span>${txt}</span>`}
 function paintSession(){const s=store.get('nemmo.session',null);$('#loginBtn').textContent=s?'منطقة الطالب':'دخول الطلاب'}
 paintSession();
-$('#facts').innerHTML=[[lessonCount,'درساً مسجلاً'],[MODULES.length,'وحدات تدريبية'],[BOOKLETS.length,'كتيباً مصوراً'],[FREE_VIDEOS.length,'مقاطع مجانية']].map(([n,l])=>`<li><b>${n}</b><span>${l}</span></li>`).join('');
+$('#facts').innerHTML=[[lessonCount,'درساً مسجلاً'],[MODULES.length,'وحدات تدريبية'],[2,'ملزمتان مطبوعتان'],[FREE_VIDEOS.length,'مقاطع مجانية']].map(([n,l])=>`<li><b>${n}</b><span>${l}</span></li>`).join('');
 $('#acChip1').innerHTML=IC.cap+'<span>دورات مع<br>مدرّبين مختصين</span>';
-$('#acChip2').innerHTML=IC.play+'<span>تابع دروسك<br>وتقدّمك</span>';
 const FIELDS=[{t:'لغات',d:'نبدأ بها، وأولى دوراتنا فيها.',i:'chat'},{t:'أعمال وتسويق',d:'مهارات تساعد أصحاب المهن على النمو.',i:'pen'},{t:'تقنية وذكاء اصطناعي',d:'أدوات العصر في خدمة المتعلم.',i:'play'},{t:'تصميم وإبداع',d:'من الفكرة إلى التنفيذ.',i:'pen'},{t:'صحة وحياة',d:'معرفة تحسّن جودة الحياة.',i:'clock'},{t:'تعليم وتطوير',d:'لمن يعلّم ولمن يتطوّر.',i:'cap'}];
 $('#fieldList').innerHTML=FIELDS.map(f=>`<div class="pillar"><div class="ic">${IC[f.i]}</div><h3>${f.t}</h3><p>${f.d}</p></div>`).join('');
-const AC_STEPS=[{t:'اختر دورتك',d:'تصفّح الدورات المتاحة واقرأ التفاصيل.'},{t:'اشترك عبر واتساب',d:'راسلنا، ويصلك كود الدخول إلى المنصة.'},{t:'تعلّم وتابع تقدّمك',d:'شاهد دروسك من هاتفك أو حاسوبك.'}];
+const AC_STEPS=[{t:'اختر دورتك',d:'تصفّح الدورات المتاحة واقرأ التفاصيل.'},{t:'سجّل وادفع عند الاستلام',d:'تصلك الملازم مع كارت فيه كود التفعيل.'},{t:'تعلّم وتابع تقدّمك',d:'شاهد دروسك من هاتفك أو حاسوبك.'}];
 $('#acSteps').innerHTML=AC_STEPS.map(x=>`<li><h3>${x.t}</h3><p>${x.d}</p></li>`).join('');
 
 /* دورات */
@@ -843,10 +889,10 @@ $('#courseList').innerHTML=COURSES.map(c=>c.status==='open'?`
   <article class="course">
     <div class="course-art"><div class="hexpic"><img src="${c.art}" alt="" loading="lazy"></div></div>
     <div class="course-body">
-      <div class="tagrow"><span class="tag on">متاحة الآن</span>${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="tagrow"><span class="tag on">التسجيل المسبق</span>${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
       <h3>${c.title}</h3><p>${c.text}</p>
-      <div class="meta"><span>${IC.play}${lessonCount} درساً</span><span>${IC.book}${BOOKLETS.length} كتيباً مصوراً</span><span>${IC.pen}تمارين تفاعلية</span></div>
-      <div class="cta-row" style="margin-top:8px"><button class="btn btn-accent" data-view="${c.id}">تفاصيل الدورة</button><a class="btn btn-line" data-enroll target="_blank" rel="noopener">اطلب الاشتراك</a></div>
+      <div class="meta"><span>${IC.play}${lessonCount} درساً</span><span>${IC.book}ملازم مطبوعة</span><span>${IC.chat}متابعة مع المدرّبة</span></div>
+      <div class="cta-row" style="margin-top:8px"><button class="btn btn-accent" data-view="${c.id}">تفاصيل الدورة</button><a class="btn btn-line" data-enroll target="_blank" rel="noopener">سجّل مسبقاً</a></div>
     </div>
   </article>`:'').join('')+`
   <div class="soon"><div class="hx">${IC.plus}</div><div><h3>ماذا تحب أن تتعلّم؟</h3><p>نبني دوراتنا القادمة بحسب احتياج المتعلمين. شاركنا اقتراحك.</p></div><a class="btn btn-line" data-suggest target="_blank" rel="noopener">اقترح دورة</a></div>`;
@@ -872,21 +918,21 @@ $('#vmOv').addEventListener('click',e=>{if(e.target.id==='vmOv')closeVideo()});
 
 /* قسم الكتيبات */
 $('#bkBadge').textContent=CONFIG.bookletsBadge; $('#bkTitle').textContent=CONFIG.bookletsTitle; $('#bkSub').textContent=CONFIG.bookletsSub;
-btnWa($('#buyBtn'),CONFIG.buyText,CONFIG.buyMsg); btnWa($('#lbBuy'),'اطلب الباقة',CONFIG.buyMsg);
 
 /* أركان الصفحة */
 $('#pillars').innerHTML=PILLARS.map(p=>`<div class="pillar"><div class="ic">${IC[p.i]}</div><h3>${p.t}</h3><p>${p.d}</p></div>`).join('');
 $('#tBio').textContent=CONFIG.teacherBio;
 $('#cred').innerHTML=CONFIG.credentials.map(c=>`<li>${IC[c.i]||IC.cap}<div><b>${c.t}</b><span>${c.d}</span></div></li>`).join('');
+$('#planList').innerHTML=PLANS.map(p=>`<article class="plan ${p.best?'plan--best':''}"><h3>${p.t}</h3><p>${p.d}</p><p class="plan-p"><b data-count="${p.p}">${p.p.toLocaleString('en-US')}</b> دينار عراقي</p><ul>${p.l.map(x=>`<li>${IC.check}<span>${x}</span></li>`).join('')}</ul><a class="btn ${p.best?'btn-accent':'btn-line'}" target="_blank" rel="noopener" href="${wa('السلام عليكم، أرغب بالتسجيل المسبق في دورة اللغة الفارسية: '+p.t)}">سجّل في ${p.t}</a></article>`).join('');
 $('#steps').innerHTML=STEPS.map(s=>`<li><h3>${s.t}</h3><p>${s.d}</p></li>`).join('');
 $('#faqList').innerHTML=FAQ.map(f=>`<details><summary>${f.q}${IC.down}</summary><p>${f.a}</p></details>`).join('');
-btnWa($('#ctaWa'),'اطلب الاشتراك عبر واتساب',CONFIG.enrollMsg);
+btnWa($('#ctaWa'),'سجّل مسبقاً عبر واتساب',CONFIG.enrollMsg);
 $('#ftWa').href=wa('السلام عليكم');
 
 /* صفحة الدورة */
 $('#cTags').innerHTML=['تجارة','سياحة','دراسة','محادثات واقعية'].map(t=>`<span class="tag" style="background:rgba(255,255,255,.1);color:var(--shell-fg)">${t}</span>`).join('');
-$('#cInc').innerHTML=[`${lessonCount} درساً مسجلاً في ${MODULES.length} وحدات`,'تمارين تفاعلية بعد الدروس','كتيبات مصورة لمواقف السفر','متابعة مع المدرّبة عبر واتساب'].map(t=>`<li>${IC.check}${t}</li>`).join('');
-btnWa($('#cWa'),'اطلب الاشتراك',CONFIG.enrollMsg);
+$('#cInc').innerHTML=[`${lessonCount} درساً مسجلاً في ${MODULES.length} وحدات`,'ملازم مطبوعة تصل إلى باب البيت','متابعة مع المدرّبة من 4 إلى 6 أشهر','تبدأ الباقات من 190,000 دينار'].map(t=>`<li>${IC.check}${t}</li>`).join('');
+btnWa($('#cWa'),'سجّل مسبقاً',CONFIG.enrollMsg);
 $('#sylSub').textContent=`${MODULES.length} وحدات و${lessonCount} درساً، مرتبة من الأساسيات إلى المحادثات الواقعية.`;
 $('#syl').innerHTML=MODULES.map((m,mi)=>`<details ${mi===0?'open':''}><summary><span class="mn">${mi+1}</span><b>${m.t}</b><small>${m.l.length} دروس</small>${IC.down.replace('<svg','<svg width="20" height="20"')}</summary><ol>${LESSONS.filter(l=>l.mod===mi).map(l=>`<li><i>${l.n}</i><span>${l.t}</span></li>`).join('')}</ol></details>`).join('');
 
@@ -1005,11 +1051,33 @@ function setLesson(id){cur=id;store.set('nemmo.last',id);paintSide();paintLesson
 $('#side').addEventListener('click',e=>{const b=e.target.closest('.ll');if(b){setLesson(b.dataset.l);if(innerWidth<=980)$('#player').scrollIntoView({behavior:'smooth',block:'center'})}});
 $('#lPrev').onclick=()=>{const i=LESSONS.findIndex(l=>l.id===cur);if(i>0)setLesson(LESSONS[i-1].id)};
 $('#lNext').onclick=()=>{const i=LESSONS.findIndex(l=>l.id===cur);if(i<lessonCount-1)setLesson(LESSONS[i+1].id)};
-$('#lDone').onclick=()=>{done.has(cur)?done.delete(cur):done.add(cur);store.set('nemmo.done',[...done]);paintProgress();paintSide();paintLesson();if(done.has(cur)){toast('أحسنت! ممنون')}};
+$('#lDone').onclick=()=>{done.has(cur)?done.delete(cur):done.add(cur);store.set('nemmo.done',[...done]);paintProgress();paintSide();paintLesson();if(done.has(cur)){
+  const l=LESSONS.find(x=>x.id===cur), mods=LESSONS.filter(x=>x.mod===l.mod), full=mods.every(x=>done.has(x.id));
+  celebrate(full?26:12);
+  toast(done.size===lessonCount?'أكملت الدورة كاملة. آفرین!':full?`أكملت وحدة «${MODULES[l.mod].t}». آفرین!`:'أحسنت! ممنون');
+}};
+function celebrate(n){
+  if(reduced||!document.body.animate)return;
+  const r=$('#lDone').getBoundingClientRect();
+  for(let k=0;k<n;k++){const s=document.createElement('i');s.className='spark';s.style.left=r.left+r.width/2+'px';s.style.top=r.top+'px';document.body.appendChild(s);
+    const a=-Math.PI*(k+.5)/n,q=90+Math.random()*130;
+    s.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*q}px,${Math.sin(a)*q}px) rotate(160deg) scale(.3)`,opacity:0}],{duration:900,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>s.remove()}
+}
 
 /* =====================================================================
-   عبارات الهيرو المتبدلة
+   عبارات الهيرو المتبدلة: الكلمة تنكتب من اليمين إلى اليسار
    ===================================================================== */
+let phI=0; const phEl=$('#phrase');
+function paintPhrase(){const p=PHRASES[phI];phEl.innerHTML=`<span class="fa ink" lang="fa">${p.fa}</span><span class="ar">${p.ar}</span><span class="tr">${p.tr}</span>`}
+paintPhrase();
+if(!reduced)setInterval(()=>{if(document.hidden||view!=='home')return;phI=(phI+1)%PHRASES.length;paintPhrase()},3400);
+
+/* العناوين تنكتب عند الوصول إليها، والخطوات تتصل بخط */
+if(!reduced&&'IntersectionObserver' in window){
+  root.classList.add('al');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+  $$('.sec-head,.steps,.plan,.course-art').forEach(x=>io.observe(x));
+}
 
 /* مفاتيح عامة */
 document.addEventListener('keydown',e=>{
@@ -1033,7 +1101,8 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventLi
 
 /* رابط مباشر لواجهة معيّنة */
 const h=(location.hash||'').replace('#','');
-if(h==='persian')show('persian'); else if(h==='learn')show('learn');
+if(h==='persian')show('persian'); else if(h==='learn')show('learn'); else if(h&&document.getElementById(h)?.closest('main'))setTimeout(()=>goSection(h),60);
+ready=true;
 })();
 </script>
 

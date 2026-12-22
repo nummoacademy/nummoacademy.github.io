@@ -1,0 +1,38 @@
+/* لعبة الكلمات: «كم كلمة فارسية تعرفها دون أن تدري؟» تُستخدم في الموقع والمنصة */
+.wg{--wg-bg:#0B1B3A;--wg-ink:#F6EFDD;--wg-mute:#C9CBD3;--wg-gold:#D9B25F;--wg-on:#0B1B3A;--wg-ok:#3FB489;--wg-no:#E58B7B;
+  background:var(--wg-bg);color:var(--wg-ink);padding:clamp(56px,8vw,96px) 20px;overflow:hidden;direction:rtl}
+.wg__in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.wg h2{margin:0 0 14px;font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.35;color:var(--wg-ink);text-wrap:balance}
+.wg__lead{margin:0;color:var(--wg-mute);font-size:1.08rem;line-height:1.9;max-width:30em}
+.wg__pips{display:flex;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.wg__pips li{width:22px;height:25px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:rgba(255,255,255,.18);transition:background .4s,transform .4s}
+.wg__pips .now{background:var(--wg-gold);transform:scale(1.2)}.wg__pips .ok{background:var(--wg-ok)}.wg__pips .no{background:var(--wg-no)}
+.wg__stage{position:relative;min-height:430px;display:flex;flex-direction:column;justify-content:center}
+.wg__word{position:relative;text-align:center;line-height:2.1;margin:0}
+.wg__word b{display:inline-block;font-family:'Noto Nastaliq Urdu','Aref Ruqaa',serif;font-weight:400;font-size:clamp(4rem,11vw,7.2rem);color:var(--wg-gold);padding:0 .25em}
+.wg__word small{display:block;direction:ltr;font-size:1rem;line-height:1.4;color:var(--wg-mute)}
+.wg__opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.wg button,.wg a.wg__b{font:inherit;cursor:pointer;text-decoration:none}
+.wg__opt{min-height:60px;padding:10px 12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.28);background:transparent;color:var(--wg-ink);font-size:1.12rem;font-weight:600;transition:border-color .2s,background .2s,transform .2s,opacity .3s}
+.wg__opt:not(:disabled):hover{border-color:var(--wg-gold);background:rgba(255,255,255,.06)}
+.wg__opt:not(:disabled):active{transform:scale(.97)}
+.wg__opt:disabled{cursor:default}
+.wg__opt.is-ok{background:var(--wg-ok);border-color:var(--wg-ok);color:#062B1E;animation:wgPop .45s cubic-bezier(.2,1.6,.4,1)}
+.wg__opt.is-no{border-color:var(--wg-no);color:var(--wg-no);animation:wgShake .4s}
+.wg__opt.is-off{opacity:.45}
+.wg__say{min-height:92px;margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wg__say p{margin:0;line-height:1.8;color:var(--wg-ink)}
+.wg__b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;border:1.5px solid var(--wg-gold);background:var(--wg-gold);color:var(--wg-on);font-weight:700;white-space:nowrap}
+.wg__b--line{background:transparent;color:var(--wg-ink)}
+.wg__end{text-align:center}.wg__end strong{display:block;font-size:clamp(3.4rem,9vw,5.6rem);line-height:1.2;color:var(--wg-gold)}
+.wg__end p{margin:8px auto 24px;max-width:26em;font-size:1.12rem;line-height:1.9;color:var(--wg-ink)}
+.wg__acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.wg :focus-visible{outline:3px solid var(--wg-gold);outline-offset:3px}
+.wg__spark{position:absolute;left:50%;top:32%;width:12px;height:14px;background:var(--wg-gold);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);pointer-events:none}
+@keyframes wgPop{50%{transform:scale(1.07)}}@keyframes wgShake{25%{transform:translateX(6px)}60%{transform:translateX(-5px)}}
+/* الكتابة بالحبر: الكلمة تنكشف من اليمين إلى اليسار */
+.ink{animation:inkWrite 1.25s cubic-bezier(.55,.1,.3,1) both}
+@keyframes inkWrite{from{clip-path:inset(-40% -10% -40% 110%)}to{clip-path:inset(-40% -10% -40% -10%)}}
+@media(max-width:820px){.wg__in{grid-template-columns:1fr}.wg__stage{min-height:420px}}
+@media(max-width:480px){.wg__opts{grid-template-columns:1fr;gap:10px}.wg__opt{min-height:52px}.wg__stage{min-height:500px;justify-content:flex-start}.wg__say{flex-direction:column;align-items:stretch;min-height:130px}}
+@media(prefers-reduced-motion:reduce){.wg *,.ink{animation:none!important;transition:none!important}}

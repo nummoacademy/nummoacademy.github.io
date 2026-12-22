@@ -1,7 +1,7 @@
 /* Service worker لمنصة أكاديمية نمو: يتيح التثبيت ويحفظ نسخة للعمل بدون اتصال.
    غيّر رقم النسخة عند تحديث الملفات الثابتة. */
-const V = 'nemmo-app-v4';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const V = 'nemmo-app-v5';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', '../assets/css/word-game.css', '../assets/js/word-game.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
