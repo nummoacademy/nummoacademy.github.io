@@ -27,7 +27,9 @@
 @property --city{syntax:'<color>';inherits:true;initial-value:#3A3F78}
 @property --tile{syntax:'<color>';inherits:true;initial-value:#2E8C9B}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+/* الختم يبدأ مكبّر: نقصّه عند حافة الشاشة حتى ما تنزاح الصفحة */
+html,body{overflow-x:hidden;overflow-x:clip}
 body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#0F2148;line-height:1.75;min-height:100vh;min-height:100dvh;
   --s1:#2B3F7A;--s2:#F6B48F;--far:#8E7FA6;--city:#3A3F78;--tile:#2E8C9B;--glow:.9;--stars:.5;
   --ink:#0F2148;--mute:#51607F;--saf:#F6A81C;--ok:#0F7F63;--no:#B3263D;
@@ -105,6 +107,7 @@ input{width:100%;min-height:54px;padding:8px 16px;border-radius:16px;border:2px 
 .stack{display:grid;gap:10px}
 .fx{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .fx i{position:absolute;width:7px;height:7px;border-radius:50%}
+@media(max-width:759px){main{overflow-x:clip}}
 @media(min-width:760px){.card{padding:32px 34px 30px}.opts.three{grid-template-columns:repeat(3,1fr)}.opts.three .o{justify-content:center;text-align:center;font-size:1.5rem}.opts.three .o svg{margin-inline-start:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #share{margin-top:12px}
