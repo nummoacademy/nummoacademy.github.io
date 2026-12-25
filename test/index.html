@@ -194,9 +194,11 @@ const IC={ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
   $('#near').innerHTML=c.join('');
 })();
 
-let step=0;
+let step=0,baseW=0,baseH=0;
 function place(){
-  const vw=innerWidth,vh=innerHeight,wide=vw>=760,road=wide?Math.round(vh*.86):Math.max(196,Math.round(vh*.3)),t=step/10;
+  /* الارتفاع يثبت على أول قياس، حتى ما تقفز الصفحة لما يختفي شريط المتصفح أو تطلع لوحة المفاتيح */
+  if(innerWidth!==baseW){baseW=innerWidth;baseH=innerHeight}
+  const vw=baseW,vh=baseW>=760?innerHeight:baseH,wide=vw>=760,road=wide?Math.round(vh*.86):Math.max(128,Math.round(Math.min(vh*.3,128+(vh-680)*.9))),t=step/10;
   const s=body.style;s.setProperty('--road',road+'px');s.setProperty('--gap',wide?'22px':(road+34-64)+'px');
   const k=wide?1.25:.72, W=2400*k, max=Math.max(0,W-vw);
   $('#near').style.cssText=`width:${W}px;height:${300*k}px;top:${road-300*k+1}px;transform:translateX(${-max*(1-t)}px)`;
@@ -229,6 +231,11 @@ function ask(){
   $('#ask').focus({preventScroll:true});
   main.querySelectorAll('.o').forEach(b=>b.onclick=()=>answer(b));
 }
+/* ينزل للزر بعد ما تخلص حركة ظهور الشرح، ويتأكد إنه ظاهر كامل */
+function reveal(e){
+  const go=b=>{if(!e.isConnected)return;const d=e.getBoundingClientRect().bottom+16-innerHeight;if(d>1)scrollBy({top:d,behavior:b})};
+  setTimeout(()=>go(calm?'instant':'smooth'),calm?0:430);if(!calm)setTimeout(()=>go('instant'),1250);
+}
 function answer(b){
   const x=Q[st.i],ok=b.dataset.id==='0';if(st.a.length>st.i)return;
   st.a[st.i]=ok;save();
@@ -238,7 +245,7 @@ function answer(b){
   $('#qc').insertAdjacentHTML('beforeend',`<span class="stamp ${ok?'':'x'}" aria-hidden="true">${ok?'آفرین':'تعلّمتها'}</span>`);
   $('#why').innerHTML=`<div class="why ${ok?'':'x'}"><p>${ok?x.w:x.x}</p><button class="b" id="nx">${last?'أنهِ الرحلة':'أكمل الرحلة'}</button></div>`;
   const nx=$('#nx');nx.onclick=()=>{st.i++;save();st.i<Q.length?ask():result()};
-  nx.focus({preventScroll:true});setTimeout(()=>nx.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'}),120);
+  nx.focus({preventScroll:true});reveal(nx);
 }
 /* m = أقل عدد إجابات صحيحة لهذا المستوى */
 const LV=[
