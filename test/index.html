@@ -96,6 +96,7 @@ main{position:relative;z-index:2;max-width:600px;margin:0 auto;padding:var(--gap
 @keyframes slam{from{transform:rotate(-34deg) scale(2.6);opacity:0}}
 
 /* النتيجة */
+.score{display:flex;align-items:center;gap:18px;margin-top:14px}.score .big{font-size:4.8rem;line-height:1;white-space:nowrap}.score .big small{font-size:1.5rem;color:var(--mute)}.score h3{font-size:1.75rem}.score p{line-height:1.6}
 .done{font-size:clamp(2.1rem,9vw,2.8rem)}.flag{font-size:.72em}.dare{margin:16px 0 20px;padding:12px 16px;border-radius:18px;background:#FFF1D2;font-weight:800;font-size:1.1rem}
 .note{margin-top:14px;font-size:1.06rem}
 label{display:block;font-weight:800;margin-bottom:6px}
@@ -165,7 +166,7 @@ const SKY = [
 /* ============================================ */
 const $=s=>document.querySelector(s), main=$('#main'), body=document.body, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KEY='nemmo.test.v2';
-let st={i:-1,a:[],name:'',ref:''};
+let st={i:-1,a:[],name:''};
 try{const s=JSON.parse(sessionStorage.getItem(KEY));if(s&&Array.isArray(s.a)&&s.a.length<=Q.length)st=s}catch(e){}
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const IC={ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg>',no:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -218,7 +219,7 @@ function intro(){
   put(`<section class="card in"><h1>اختبر لغتك الفارسية <span class="flag">🇮🇷</span></h1><p class="lead">يوم كامل في إيران من الفجر إلى الليل. عشرة مواقف، ودقيقتين من وقتك. هل تكدر تتدبر أمرك؟</p>
   <p class="dare">اختبر نفسك وشوف شكد تكدر تتصرف بإيران!</p>
   <button class="b" id="go">ابدأ الرحلة</button><p class="tiny">لا تحتاج إلى معرفة سابقة، ولا إلى تسجيل.</p></section>`);
-  $('#go').onclick=()=>{st={i:0,a:[],name:st.name||'',ref:String(10+Math.random()*90|0)};save();ask()};
+  $('#go').onclick=()=>{st={i:0,a:[],name:st.name||''};save();ask()};
 }
 function ask(){
   const n=st.i,x=Q[n];body.className='';travel(n);$('#count').textContent=`${n+1} من ${Q.length}`;
@@ -239,27 +240,31 @@ function answer(b){
   const nx=$('#nx');nx.onclick=()=>{st.i++;save();st.i<Q.length?ask():result()};
   nx.focus({preventScroll:true});setTimeout(()=>nx.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'}),120);
 }
-/* رقم النتيجة: أول رقمين عشوائيان، وآخر رقمين عدد الإجابات الصحيحة (08 = 8 من 10). يقرؤه فريق الدعم فقط */
-const refNo=()=>`NM-${st.ref||10}${String(score()).padStart(2,'0')}`;
+/* m = أقل عدد إجابات صحيحة لهذا المستوى */
+const LV=[
+ {m:8,t:'ممتاز',d:'عندك خلفية واطلاع جيد باللغة.'},
+ {m:5,t:'جيد جداً',d:'تحتاج إلى تطوير وتعزيز مهاراتك.'},
+ {m:0,t:'بداية الطريق',d:'تحتاج إلى تأسيس وتقوية لغتك.'}
+];
+const level=()=>LV.find(l=>score()>=l.m);
 function msg(){
   const d=new Date(),day=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
-  return ['مرحباً، أكملت اختبار اللغة الفارسية في أكاديمية نُمو، وأرغب بمعرفة نتيجتي.',st.name?`الاسم: ${st.name}`:'',`رقم النتيجة: ${refNo()}`,`تاريخ الاختبار: ${st.day||(st.day=day)}`,'أرغب بمعرفة نتيجتي والحصول على الاستشارة التعليمية المجانية.'].filter(Boolean).join('\n\n');
+  return ['مرحباً، أكملت اختبار اللغة الفارسية في أكاديمية نُمو، وهاي نتيجتي:',st.name?`الاسم: ${st.name}`:'',`النتيجة: ${score()} من ${Q.length}`,`المستوى: ${level().t}`,`تاريخ الاختبار: ${st.day||(st.day=day)}`,'أرغب بالحصول على هديتي والاستشارة المجانية مع المدربة زهراء سعد.'].filter(Boolean).join('\n');
 }
 const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
 function result(){
   body.className='';travel(10);$('#count').textContent='';
   put(`<section class="card in"><h2 id="rt" tabindex="-1" class="done">🎉 أكملت الرحلة!</h2>
-  <p class="note"><b>هسه صار عندك فكرة عن مستواك باللغة الفارسية!</b></p>
-  <p class="note">نتيجتك جاهزة، وتكدر تعرف شكد إجابة جاوبت صح، وشنو مستواك الحقيقي باللغة الفارسية من خلال التواصل ويانا.</p>
-  <div class="gift-line">${IC.gift}<p><b>أرسل واحصل على نتيجتك وهدية من الأكاديمية واستشارتك المجانية.</b></p></div>
+  <div class="score"><p class="big"><span id="sc">${score()}</span> <small>من ${Q.length}</small></p><div><h3>${level().t}</h3><p>${level().d}</p></div></div>
+  <div class="gift-line">${IC.gift}<p><b>أرسل نتيجتك النهائية عبر واتساب الأكاديمية، واحصل على هديتك واستشارتك المجانية مع المدربة زهراء سعد.</b></p></div>
   <label for="nm">اسمك (اختياري)</label><input id="nm" autocomplete="name" maxlength="40">
   <a class="b wa" id="send" href="#">${IC.wa}<span>أرسل نتيجتي عبر واتساب</span></a>
-  <button class="b line" id="share" type="button">شارك الاختبار ويا صديق</button>
-  <p class="tiny">فريق أكاديمية نُمو بانتظارك حتى تتعرف على نتيجتك وتحصل على استشارتك التعليمية المجانية.</p></section>`);
+  <button class="b line" id="share" type="button">شارك الاختبار ويا صديق</button></section>`);
   const nm=$('#nm'),a=$('#send'),up=()=>{st.name=nm.value.trim();a.href=wa(msg());save()};nm.value=st.name||'';nm.oninput=up;up();
   $('#share').onclick=()=>{const w=()=>{location.href='https://wa.me/?text='+encodeURIComponent(SHARE)};
     if(navigator.share)navigator.share({text:SHARE}).catch(e=>{if(e.name!=='AbortError')w()});else w()};
   $('#rt').focus({preventScroll:true});works(7);
+  if(!calm){const e=$('#sc'),n=score();let k=0;e.textContent=0;const t=setInterval(()=>{if(k>=n||!e.isConnected){clearInterval(t);e.textContent=n}else e.textContent=++k},100)}
 }
 
 /* ألعاب نارية */
