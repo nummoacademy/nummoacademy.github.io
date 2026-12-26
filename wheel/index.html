@@ -7,7 +7,14 @@
 <meta name="description" content="لف عجلة هدايا أكاديمية نمو واربح خصماً أو هدية مجانية لدورة اللغة الفارسية، واستلم جائزتك عبر واتساب.">
 <meta name="theme-color" content="#1B2A4A">
 <meta property="og:title" content="🎁 عجلة هدايا أكاديمية نمو">
-<meta property="og:description" content="لف العجلة مرة واحدة واستلم جائزتك عبر واتساب.">
+<meta property="og:description" content="خصم حتى 50,000 دينار، درس مجاني، وهدايا أخرى. لف العجلة واستلم جائزتك عبر واتساب.">
+<meta property="og:url" content="https://nummoacademy.github.io/wheel/">
+<meta property="og:locale" content="ar_IQ">
+<meta property="og:image" content="https://nummoacademy.github.io/wheel/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="عجلة هدايا أكاديمية نمو">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -227,6 +234,28 @@ html,body{height:100%;overflow:hidden}
 .ref-note{margin-top:12px;min-height:1.5em;font-size:14px;color:var(--muted)}
 .ref-btn + .ref-btn{margin-top:12px}
 #claimInline{font-size:clamp(17px,4.6vw,22px);padding:0 26px;white-space:nowrap}
+/* ===== تسجيل الرقم + الشروط ===== */
+.modal-card[data-view="terms"] .view-terms{display:block}
+.view-win .congrats{font-size:clamp(28px,7vw,36px)}
+.view-win .prize-art{width:min(150px,38vw);margin:6px auto 0}
+.view-win .prize-name{font-size:clamp(20px,5.6vw,26px)}
+.prize-valid{font-size:15px;font-weight:600;color:var(--green-dark)}
+.prize-valid:empty,.reg-note:empty,.field-err:empty{display:none}
+.reg-note{margin:0 0 6px;padding:10px 14px;border-radius:14px;background:#FBF5E1;color:#6B540B;font-size:15px;font-weight:600}
+.reg-form{margin-top:14px}
+.reg-form label{display:block;font-size:17px;font-weight:700;margin-bottom:8px}
+.reg-form input{width:100%;height:58px;border:2px solid #A9B3C8;border-radius:16px;font:700 22px var(--font);text-align:center;letter-spacing:1px;color:var(--ink);background:#fff}
+.reg-form input:focus{outline:0;border-color:var(--accent-dark);box-shadow:0 0 0 4px rgba(201,162,39,.25)}
+.reg-form input[aria-invalid="true"]{border-color:#C0392B}
+.field-err{margin-top:6px;color:#B3261E;font-size:15px;font-weight:600}
+.reg-form .btn{margin-top:12px}
+.small-print{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.6}
+.code-chip{display:inline-block;margin-top:12px;padding:6px 18px;border-radius:12px;border:2px dashed var(--accent);font-size:20px;font-weight:700;direction:ltr;letter-spacing:1px}
+.claim{opacity:1;transform:none;pointer-events:auto;margin-top:12px}
+.view-terms ul{text-align:right;list-style:none;margin:14px 0 20px;display:grid;gap:10px;font-size:16px;line-height:1.7}
+.view-terms li{padding-right:18px;position:relative}
+.view-terms li::before{content:'';position:absolute;right:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+.terms-link{color:#D6DCEB;font-size:14px;padding:6px 10px;text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
 
@@ -274,12 +303,9 @@ html,body{height:100%;overflow:hidden}
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
       <span id="spinBtnText">لف العجلة</span>
     </button>
-    <a class="btn btn-green hidden" id="claimInline" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.17c-.25.69-1.44 1.32-1.98 1.37-.5.05-1.13.07-1.82-.11-.42-.11-.96-.3-1.65-.6-2.9-1.25-4.8-4.18-4.95-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.3.58-.37.78-.37h.56c.18 0 .43-.07.67.51.25.6.84 2.07.91 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.31 2.39 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.75.82 2.05.97.3.15.5.22.57.35.07.12.07.72-.18 1.4z"/></svg>
-      <span id="claimInlineText">استلم جائزتي عبر واتساب</span>
-    </a>
+    <button class="btn btn-green hidden" id="claimInline" type="button">🎁 <span id="claimInlineText">استلم جائزتي</span></button>
     <button class="btn btn-gold hidden" id="refInline" type="button" style="font-size:clamp(17px,4.6vw,22px);padding:0 26px;white-space:nowrap">🎁 فرصة إضافية <span id="refInlineCount" dir="ltr">0/3</span></button>
-    <p class="micro" id="microText"></p>
+    <button class="terms-link" id="termsBtn" type="button">الخصومات صالحة 48 ساعة · شروط الجوائز</button>
   </div>
 </header>
 
@@ -291,14 +317,26 @@ html,body{height:100%;overflow:hidden}
     <button class="modal-close" id="modalClose" type="button" aria-label="إغلاق">×</button>
     <div class="view view-win">
     <h2 class="congrats" id="congrats">🎉 مبروك!</h2>
-    <p class="won-label">لقد ربحت:</p>
+    <p class="won-label" id="wonLabel">لقد ربحت:</p>
+    <p class="reg-note" id="regNote"></p>
     <div class="prize-art" id="prizeArt"></div>
     <p class="prize-name" id="prizeName"></p>
-    <a class="btn btn-green claim" id="claimBtn" href="#" target="_blank" rel="noopener" tabindex="-1" aria-disabled="true">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.17c-.25.69-1.44 1.32-1.98 1.37-.5.05-1.13.07-1.82-.11-.42-.11-.96-.3-1.65-.6-2.9-1.25-4.8-4.18-4.95-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.3.58-.37.78-.37h.56c.18 0 .43-.07.67.51.25.6.84 2.07.91 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.31 2.39 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.75.82 2.05.97.3.15.5.22.57.35.07.12.07.72-.18 1.4z"/></svg>
-      استلم جائزتي عبر واتساب
-    </a>
-    <p class="claim-wait" id="claimWait">جاري تجهيز جائزتك…</p>
+    <p class="prize-valid" id="prizeValid"></p>
+    <form class="reg-form" id="regForm" novalidate>
+      <label for="phone">اكتب رقم واتسابك لتثبيت الجائزة</label>
+      <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07XX XXX XXXX" maxlength="22" aria-describedby="phoneErr">
+      <p class="field-err" id="phoneErr" role="alert"></p>
+      <button class="btn btn-gold ref-btn" id="regBtn" type="submit">ثبّت جائزتي</button>
+      <p class="small-print">نستخدم رقمك لتسليم الجائزة ولإخبارك بدورات الأكاديمية فقط.</p>
+    </form>
+    <div class="hidden" id="claimBox">
+      <span class="code-chip" id="codeChip"></span>
+      <a class="btn btn-green claim" id="claimBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.17c-.25.69-1.44 1.32-1.98 1.37-.5.05-1.13.07-1.82-.11-.42-.11-.96-.3-1.65-.6-2.9-1.25-4.8-4.18-4.95-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.3.58-.37.78-.37h.56c.18 0 .43-.07.67.51.25.6.84 2.07.91 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.05 1.13 1 2.09 1.31 2.39 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.75.82 2.05.97.3.15.5.22.57.35.07.12.07.72-.18 1.4z"/></svg>
+        استلم جائزتي عبر واتساب
+      </a>
+      <p class="small-print">أرسل الرسالة كما هي ليصلك الرد بجائزتك.</p>
+    </div>
     </div>
 
     <div class="view view-ref">
@@ -313,8 +351,20 @@ html,body{height:100%;overflow:hidden}
 
     <div class="view view-done">
       <h2 class="congrats">🌹 شكراً لك!</h2>
-      <p class="ref-text">سيتواصل معك فريق أكاديمية نمو عبر واتساب لتأكيد جوائزك.</p>
+      <p class="ref-text">سيرد عليك فريق أكاديمية نمو في واتساب لتسليم جوائزك.</p>
       <button class="btn btn-gold ref-btn" id="doneClose" type="button">تم</button>
+    </div>
+
+    <div class="view view-terms">
+      <h2 class="congrats" style="font-size:28px">شروط الجوائز</h2>
+      <ul>
+        <li>لكل رقم واتساب لفة واحدة، ولفة ثانية بعد مشاركة العجلة مع 3 أصدقاء.</li>
+        <li>خصم 20,000 دينار على الباقة الذهبية، وخصم 50,000 دينار على الباقة الماسية.</li>
+        <li>الخصم صالح 48 ساعة من تثبيت الجائزة، ولا يُجمع الخصمان على باقة واحدة.</li>
+        <li>كتاب PDF والدرس التجريبي يُرسلان إلكترونياً عبر واتساب.</li>
+        <li>تُسلَّم الجائزة لصاحب الرقم المسجّل فقط.</li>
+      </ul>
+      <button class="btn btn-gold ref-btn" id="termsClose" type="button">فهمت</button>
     </div>
   </div>
 </div>
@@ -333,30 +383,31 @@ const CONFIG = {
   storageKey: 'nemmo_gift_wheel_v1',    // غيّر النسخة (v2) لإعادة السماح للجميع بالدوران
   spinDurationMs: 6800,                 // مدة الدوران
   minFullTurns: 6, maxFullTurns: 8,     // عدد اللفات الكاملة قبل التوقف
-  claimButtonDelayMs: 2000,             // ظهور زر واتساب بعد نافذة الفوز
+  discountValidHours: 48,               // مدة صلاحية الخصم (يجب أن تطابق VALID_HOURS في سكربت الجدول)
   soundEnabledByDefault: true,
   usedMessage: 'لقد استخدمت فرصتك مسبقاً.',
 
   /* --- الإحالة (Referral) --- */
   referralTarget: 3,                    // عدد المشاركات المطلوبة للفة الإضافية
   minShareGapMs: 10000,                 // أقل فاصل بين مشاركتين حتى تُحتسبا
-  minAwayMs: 3000,                      // أقل مدة غياب عن الصفحة (فتح واتساب) حتى تُحتسب المشاركة
+  minAwayMs: 5000,                      // أقل مدة غياب عن الصفحة (فتح واتساب) حتى تُحتسب المشاركة
   shareUrl: 'https://nummoacademy.github.io/wheel/',                         // اتركه فارغاً لاستخدام رابط الصفحة الحالية، أو ضع الرابط النهائي (مثال: https://nummoacademy.github.io/wheel/)
   shareTitle: 'عجلة هدايا أكاديمية نمو',
-  shareText: '🎁 جرّب حظك في عجلة هدايا أكاديمية نمو، واربح خصماً أو هدية مجانية!',
-  apiEndpoint: ''                       // اختياري: رابط خادم/قاعدة بيانات يستقبل الأحداث (POST JSON). اتركه فارغاً حالياً
+  shareText: '🎁 جرّب حظك في عجلة هدايا أكاديمية نمو، واربح خصماً حتى 50,000 دينار أو هدية مجانية!',
+  apiEndpoint: 'https://script.google.com/macros/s/AKfycbw0YK4U3NlnmAshZ8-HjzlZpGzCLFHLhDDSPdaVPNgYLommtwdpKnpgD8XHwwQsg1QxMw/exec', // رابط سكربت Google Sheets (ينتهي بـ /exec). بدونه تعمل العجلة لكن لا تُحفظ الأرقام في الجدول
+  apiTimeoutMs: 12000
 };
 
 /* الجوائز بالترتيب حول العجلة (باتجاه عقارب الساعة من الأعلى).
    weight  = وزن الاحتمال (أعلى = أكثر ظهوراً)
    selectable:false = قطاع شكلي يظهر على العجلة ولا يمكن أن تتوقف عليه أبداً */
 const PRIZES = [
-  { id:'d20',    emoji:'💰', name:'خصم 20,000 دينار',                        lines:['خصم','20,000 دينار'],    weight:30, selectable:true,  art:'coupon', artText:['خصم','20,000','دينار'] },
-  { id:'pdf',    emoji:'📘', name:'كتاب PDF',                                lines:['كتاب','PDF'],            weight:30, selectable:true,  art:'book' },
-  { id:'d50',    emoji:'💰', name:'خصم 50,000 دينار',                        lines:['خصم','50,000 دينار'],    weight:10, selectable:true,  art:'coupon', artText:['خصم','50,000','دينار'] },
-  { id:'coach',  emoji:'👩‍🏫', name:'استشارة مجانية مع المدربة',               lines:['استشارة مجانية','مع المدربة'], weight:20, selectable:true, art:'consult' },
-  { id:'decoy',  emoji:'📄', name:'ملزمة المحادثة اليومية',                  lines:['ملزمة المحادثة','اليومية'],    weight:0,  selectable:false, art:'book' },
-  { id:'travel', emoji:'✈️', name:'خصم خاص على خدمات حجز السفر إلى إيران',   lines:['خصم خاص','حجز السفر','إلى إيران'], weight:10, selectable:true, art:'travel' }
+  { id:'d20',    emoji:'💰', name:'خصم 20,000 دينار على الباقة الذهبية',  lines:['خصم 20,000','على الذهبية'],  weight:25, selectable:true, expires:true, art:'coupon', artText:['خصم','20,000','دينار'] },
+  { id:'pdf',    emoji:'📘', name:'كتاب 100 جملة فارسية للمسافر (PDF)',   lines:['100 جملة','للمسافر PDF'],    weight:25, selectable:true, art:'book' },
+  { id:'d50',    emoji:'💰', name:'خصم 50,000 دينار على الباقة الماسية',  lines:['خصم 50,000','على الماسية'],  weight:10, selectable:true, expires:true, art:'coupon', artText:['خصم','50,000','دينار'] },
+  { id:'coach',  emoji:'👩‍🏫', name:'استشارة مجانية مع المدربة',            lines:['استشارة مجانية','مع المدربة'], weight:15, selectable:true, art:'consult' },
+  { id:'trial',  emoji:'🎬', name:'درس تجريبي مجاني (فيديو مسجّل)',       lines:['درس تجريبي','مجاني'],         weight:15, selectable:true, art:'video' },
+  { id:'travel', emoji:'✈️', name:'خصم خاص على خدمات حجز السفر إلى إيران', lines:['خصم خاص','حجز السفر','إلى إيران'], weight:10, selectable:true, art:'travel' }
 ];
 
 /* ألوان قطاعات العجلة */
@@ -368,12 +419,37 @@ const SEGMENT_STYLES = [
 ];
 
 /* نص رسالة الواتساب */
-function buildWhatsappText(prizeName){
-  return 'السلام عليكم 🌹\n\n' +
-         'شاركت في عجلة هدايا أكاديمية نمو.\n\n' +
-         '🎁 ربحت:\n\n' + prizeName + '\n\n' +
-         'وأرغب باستلام جائزتي.';
+function buildWhatsappText(st){
+  const L = ['السلام عليكم 🌹', 'شاركت في عجلة هدايا أكاديمية نمو.', ''];
+  st.spins.forEach((sp, i) => {
+    const p = prizeById(sp.id); if(!p) return;
+    L.push('🎁 ' + (st.spins.length > 1 ? (i ? 'الجائزة الثانية: ' : 'الجائزة الأولى: ') : 'جائزتي: ') + p.name);
+    if(sp.exp) L.push('⏳ صالحة حتى ' + fmtDate(sp.exp));
+  });
+  if(st.phone) L.push('📱 رقمي: ' + displayPhone(st.phone), '🔖 الرمز: ' + codeFor(st.phone));
+  L.push('', 'وأرغب باستلام جائزتي.');
+  return L.join('\n');
 }
+const fmtDate = t => new Intl.DateTimeFormat('ar-IQ-u-nu-latn', { weekday:'long', day:'numeric', month:'numeric', hour:'numeric', minute:'2-digit', timeZone:'Asia/Baghdad' }).format(new Date(t));
+const displayPhone = p => p.indexOf('964') === 0 ? '0' + p.slice(3) : '+' + p;
+
+/* نفس الدالتين موجودتان في سكربت الجدول (Code.gs) — يجب أن تبقيا متطابقتين */
+function normalizePhone(s) {
+  s = String(s || '').replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 1632; })
+                     .replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 1776; }).replace(/[^\d+]/g, '');
+  var intl = /^(\+|00)/.test(s), n = s.replace(/\D/g, '').replace(/^00/, '');
+  if (/^9640?7/.test(n)) n = n.replace(/^9640?/, '');
+  else if (intl) return /^[1-9]\d{8,14}$/.test(n) && n.indexOf('964') !== 0 ? n : '';
+  n = n.replace(/^0/, '');
+  return /^7[3-9]\d{8}$/.test(n) && !/(\d)\1{6}/.test(n) ? '964' + n : '';
+}
+function codeFor(phone) {
+  var h = 7, A = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', out = '';
+  for (var i = 0; i < phone.length; i++) h = (h * 131 + phone.charCodeAt(i)) % 4294967291;
+  for (var k = 0; k < 5; k++) { out += A.charAt(h % 31); h = Math.floor(h / 31); }
+  return 'NM-' + out;
+}
+
 function whatsappLink(text){
   return 'https://wa.me/' + CONFIG.whatsappNumber + (text ? '?text=' + encodeURIComponent(text) : '');
 }
@@ -396,7 +472,8 @@ const Store = (() => {
     if(!Array.isArray(o.spins)) o.spins = o.id ? [{ id:o.id, t:o.t || Date.now(), claimed:false }] : [];   // دعم النسخة القديمة
     if(!Array.isArray(o.shares)) o.shares = [];
     if(!o.vid) o.vid = uid();
-    return { v:2, vid:o.vid, ref:o.ref || null, spins:o.spins, shares:o.shares, pending:o.pending || null };
+    return { v:2, vid:o.vid, ref:o.ref || null, spins:o.spins, shares:o.shares, pending:o.pending || null,
+      phone:o.phone || '', synced:!!o.synced, seen:!!o.seen };
   }
   return {
     load(){
@@ -414,20 +491,48 @@ const Store = (() => {
 })();
 
 /* ==========================================================================
-   تتبّع الأحداث — نقطة الربط مع قاعدة بيانات حقيقية لاحقاً
-   كل حدث (visit / spin / claim / share) يمر من هنا. ضع CONFIG.apiEndpoint
-   أو عدّل الدالة لتكتب في Firebase / Supabase / Google Sheets ...
+   الربط مع جدول Google Sheets
+   track    : عدّادات فقط (visit / spin / share)
+   register : يثبّت الرقم والجائزة. الرقم المسجّل سابقاً تعود له جائزته الأولى المسجّلة
    ========================================================================== */
-function track(type, data){
+function track(type){
+  if(!CONFIG.apiEndpoint) return;
+  try{
+    const body = JSON.stringify({ type });
+    if(navigator.sendBeacon) navigator.sendBeacon(CONFIG.apiEndpoint, new Blob([body], { type:'text/plain' }));
+    else fetch(CONFIG.apiEndpoint, { method:'POST', body, keepalive:true }).catch(()=>{});
+  }catch(e){}
+}
+let registering = null;
+/* يعيد 'replaced' إذا كان للرقم جائزة مسجّلة مختلفة، وإلا 'ok' أو 'offline' */
+function register(){
+  if(!registering) registering = doRegister().finally(() => { registering = null; });
+  return registering;
+}
+async function doRegister(){
   const st = Store.load();
-  const payload = Object.assign({ type, vid:st.vid, ref:st.ref, ts:Date.now() }, data || {});
-  if(CONFIG.apiEndpoint){
-    try{
-      const body = JSON.stringify(payload);
-      if(navigator.sendBeacon) navigator.sendBeacon(CONFIG.apiEndpoint, new Blob([body], { type:'text/plain' }));
-      else fetch(CONFIG.apiEndpoint, { method:'POST', body, keepalive:true }).catch(()=>{});
-    }catch(e){}
-  }
+  const localExpiry = x => { x.spins.forEach(sp => { if(!sp.exp && prizeById(sp.id) && prizeById(sp.id).expires) sp.exp = Date.now() + CONFIG.discountValidHours*3600e3; }); };
+  if(!CONFIG.apiEndpoint){ localExpiry(st); Store.save(st); return 'offline'; }
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), CONFIG.apiTimeoutMs);
+  try{
+    const r = await fetch(CONFIG.apiEndpoint, { method:'POST', signal:ctl.signal, keepalive:true, body:JSON.stringify({
+      type:'register', phone:st.phone, vid:st.vid, ref:st.ref, shares:st.shares.length, wins:st.spins.map(x => ({ id:x.id })) }) });
+    const d = await r.json();
+    if(!d.ok || !Array.isArray(d.wins) || !d.wins.length) throw new Error(d.error || 'bad');
+    const now = Store.load(), sent = st.spins.map(x => x.id).join(), got = d.wins.map(x => x.id).join();
+    if(now.spins.length > st.spins.length) return 'ok';              // لفة جديدة أثناء الإرسال: تُرسل بعد انتهائها
+    now.spins = d.wins.map((x, i) => { const o = now.spins[i]; return { id:x.id, exp:x.exp || 0, t:o ? o.t : Date.now(), claimed:!!(o && o.claimed && o.id === x.id) }; });
+    now.synced = true; Store.save(now);
+    return sent === got ? 'ok' : 'replaced';
+  }catch(e){
+    const now = Store.load(); localExpiry(now); Store.save(now);      // لا نوقف المشارك: يُعاد الإرسال تلقائياً لاحقاً
+    return 'offline';
+  }finally{ clearTimeout(timer); }
+}
+function retrySync(){
+  const st = Store.load();
+  if(CONFIG.apiEndpoint && st.phone && st.spins.length && !st.synced && !state.spinning)
+    register().then(r => { refreshUI(); if(r === 'replaced' && modal.classList.contains('open') && modalCard.dataset.view === 'win') renderWin(true); });
 }
 
 /* ==========================================================================
@@ -619,6 +724,14 @@ const ART = {
       <circle cx="142" cy="136" r="17" fill="#1FA855"/><path d="m133 136 7 7 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`;
   },
+  video(){
+    return `<svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${GOLD_GRAD}
+      <rect x="22" y="34" width="176" height="116" rx="16" fill="url(#an)" stroke="#C9A227" stroke-width="4"/>
+      <circle cx="110" cy="86" r="32" fill="url(#ag)" stroke="#8F7110" stroke-width="2"/><path d="M101 70v32l27-16z" fill="#1B2A4A"/>
+      <rect x="40" y="131" width="140" height="6" rx="3" fill="#F1DFA0" opacity=".35"/><rect x="40" y="131" width="56" height="6" rx="3" fill="#F1DFA0"/><circle cx="96" cy="134" r="7" fill="#F1DFA0"/>
+      <path d="M78 170h64" stroke="#C9A227" stroke-width="8" stroke-linecap="round"/>
+      </svg>`;
+  },
   travel(){
     return `<svg viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${GOLD_GRAD}
       <circle cx="110" cy="100" r="82" fill="url(#an)" stroke="#C9A227" stroke-width="4"/>
@@ -633,9 +746,9 @@ function prizeArt(p){ return (ART[p.art] || ART.book)(p); }
 /* ==========================================================================
    اختيار الجائزة — لا تُختار أبداً إلا الجوائز ذات selectable:true
    ========================================================================== */
-function pickPrizeIndex(){
+function pickPrizeIndex(exclude){
   const pool = [];
-  PRIZES.forEach((p, i) => { if(p.selectable && p.weight > 0) pool.push({ i, w:p.weight }); });
+  PRIZES.forEach((p, i) => { if(p.selectable && p.weight > 0 && p.id !== exclude) pool.push({ i, w:p.weight }); });
   let total = 0; pool.forEach(x => total += x.w);
   let r = Math.random() * total;
   for(const x of pool){ if((r -= x.w) < 0) return x.i; }
@@ -646,7 +759,7 @@ function pickPrizeIndex(){
    منطق الدوران
    ========================================================================== */
 const stage = $('#stage'), area = $('#area'), pointer = $('#pointer');
-const spinBtn = $('#spinBtn'), spinBtnText = $('#spinBtnText'), claimInline = $('#claimInline'), microText = $('#microText');
+const spinBtn = $('#spinBtn'), spinBtnText = $('#spinBtnText'), claimInline = $('#claimInline');
 const state = { rot: Math.random()*360, spinning:false, raf:0, idleRaf:0, lastIdx:-1, kick:0 };
 
 function applyRot(){ wheelEl.style.transform = 'rotate(' + state.rot + 'deg)'; }
@@ -693,7 +806,6 @@ function runSpin(prizeIdx, onDone){
   })(t0);
 }
 
-function setClaimLink(a, prize){ a.href = whatsappLink(buildWhatsappText(prize.name)); }
 const prizeById = id => PRIZES.find(p => p.id === id);
 
 /* ---------- حالة اللفات المسموحة ---------- */
@@ -705,8 +817,8 @@ const lastSpin = st => st.spins[st.spins.length - 1];
 
 /* ---------- عناصر الواجهة ---------- */
 const refInline = $('#refInline'), refInlineCount = $('#refInlineCount');
-const modal = $('#modal'), modalCard = $('#modalCard'), claimBtn = $('#claimBtn'), claimWait = $('#claimWait');
-let claimTimer = 0, lastFocus = null;
+const modal = $('#modal'), modalCard = $('#modalCard'), claimBtn = $('#claimBtn');
+let lastFocus = null;
 
 /* يحدّث حالة الأزرار في الصفحة كلها حسب ما حُفظ للمستخدم */
 function refreshUI(){
@@ -725,16 +837,16 @@ function refreshUI(){
     spinBtn.style.filter = 'grayscale(.55) brightness(.9)';
   }
 
-  // زر استلام الجائزة (للجائزة الأخيرة إن لم تُستلم)
-  if(last && !last.claimed && prizeById(last.id)){
-    setClaimLink(claimInline, prizeById(last.id)); claimInline.classList.remove('hidden');
-  } else claimInline.classList.add('hidden');
+  spinBtn.classList.toggle('hidden', !canSpin && !!last);
+
+  // زر الجائزة يبقى ظاهراً دائماً حتى لا يضيع من لم يُرسل الرسالة
+  claimInline.classList.toggle('hidden', !last || (canSpin && last.claimed));
+  $('#claimInlineText').textContent = last && last.claimed ? 'عرض جائزتي' : 'استلم جائزتي';
 
   // زر "فرصة إضافية" بعد الاستلام وقبل اكتمال المشاركات
   const showRef = n === 1 && last.claimed && !canSpin;
   refInline.classList.toggle('hidden', !showRef);
   refInlineCount.textContent = st.shares.length + '/' + total;
-  microText.textContent = '';
 }
 
 function onSpinClick(){
@@ -743,9 +855,9 @@ function onSpinClick(){
   if(st.spins.length >= allowedSpins(st)){ toast(CONFIG.usedMessage); return; }
 
   Sound.init();
-  const idx = pickPrizeIndex(), prize = PRIZES[idx];
+  const idx = pickPrizeIndex(st.spins.length ? st.spins[0].id : null), prize = PRIZES[idx];
   st.spins.push({ id:prize.id, t:Date.now(), claimed:false });   // نحفظ قبل الدوران حتى لا يمكن التحايل بإعادة تحميل الصفحة
-  Store.save(st); track('spin', { prize:prize.id, n:st.spins.length });
+  st.synced = false; Store.save(st); track('spin');
   state.spinning = true; cancelAnimationFrame(state.idleRaf);
   spinBtn.disabled = true; spinBtn.classList.remove('pulse'); spinBtnText.textContent = 'جاري الدوران…';
   claimInline.classList.add('hidden'); refInline.classList.add('hidden');
@@ -757,7 +869,7 @@ function onSpinClick(){
     area.classList.add('shake'); Sound.thud();
     if(navigator.vibrate){ try{ navigator.vibrate([40,50,70]); }catch(e){} }
     setTimeout(() => area.classList.remove('shake'), 700);
-    setTimeout(() => showWin(prize), 750);
+    setTimeout(showWin, 750);
   });
 }
 
@@ -770,21 +882,44 @@ function openModal(view){
   modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
   $('#modalClose').focus({preventScroll:true});
 }
-function showWin(prize){
+const regForm = $('#regForm'), phoneInput = $('#phone'), phoneErr = $('#phoneErr'), regBtn = $('#regBtn'), claimBox = $('#claimBox'), regNote = $('#regNote');
+/* يرسم نافذة الجائزة حسب المحفوظ: نموذج الرقم أولاً، ثم زر واتساب */
+function renderWin(replaced){
+  const st = Store.load(), sp = lastSpin(st), prize = sp && prizeById(sp.id); if(!prize) return;
   $('#prizeArt').innerHTML = prizeArt(prize);
-  $('#prizeName').textContent = prize.name;
-  setClaimLink(claimBtn, prize);
-  claimBtn.classList.remove('show'); claimBtn.setAttribute('aria-disabled','true'); claimBtn.tabIndex = -1;
-  claimWait.classList.remove('gone');
-  openModal('win');
-  Sound.win(); Confetti.celebrate();
-  clearTimeout(claimTimer);
-  claimTimer = setTimeout(() => {
-    claimBtn.classList.add('show'); claimBtn.setAttribute('aria-disabled','false'); claimBtn.tabIndex = 0;
-    claimWait.classList.add('gone');
-  }, CONFIG.claimButtonDelayMs);
-  refreshUI();
+  $('#prizeName').textContent = st.spins.map(x => (prizeById(x.id) || {}).name).filter(Boolean).join(' + ');
+  $('#congrats').textContent = replaced ? 'جائزتك المسجّلة' : '🎉 مبروك!';
+  $('#wonLabel').classList.toggle('hidden', !!replaced);
+  regNote.textContent = replaced ? 'هذا الرقم شارك في العجلة سابقاً، وهذه جائزته المسجّلة:' : '';
+  $('#prizeValid').textContent = st.spins.filter(x => x.exp).map(x => (x.exp > Date.now() ? '⏳ الخصم صالح حتى ' : 'انتهت مدة الخصم في ') + fmtDate(x.exp)).join(' — ');
+  const ready = !!st.phone && !registering;
+  regForm.classList.toggle('hidden', !!st.phone); claimBox.classList.toggle('hidden', !ready);
+  if(ready){ $('#codeChip').textContent = codeFor(st.phone); claimBtn.href = whatsappLink(buildWhatsappText(st)); }
+  else if(st.phone) regNote.textContent = 'جاري تثبيت جائزتك…';
 }
+function showWin(){
+  renderWin(); openModal('win'); Sound.win(); Confetti.celebrate(); refreshUI();
+  if(Store.load().phone){                                             // اللفة الثانية: الرقم معروف
+    const job = register(); renderWin();
+    job.then(r => { renderWin(r === 'replaced'); refreshUI(); });
+  }
+}
+regForm.addEventListener('submit', async e => {
+  e.preventDefault(); if(regBtn.disabled) return;
+  const phone = normalizePhone(phoneInput.value);
+  phoneErr.textContent = phone ? '' : 'الرقم غير صحيح. مثال: 07701234567، ومن خارج العراق مع مفتاح الدولة (+).';
+  phoneInput.setAttribute('aria-invalid', String(!phone));
+  if(!phone){ phoneInput.focus(); return; }
+  const st = Store.load(); st.phone = phone; st.synced = false; Store.save(st);
+  regBtn.disabled = true; regBtn.textContent = 'جاري التثبيت…';
+  const r = await register();
+  regBtn.disabled = false; regBtn.textContent = 'ثبّت جائزتي';
+  renderWin(r === 'replaced'); refreshUI(); claimBtn.focus({preventScroll:true});
+});
+claimInline.addEventListener('click', () => { renderWin(); openModal('win'); });
+$('#termsBtn').addEventListener('click', () => openModal('terms'));
+$('#termsClose').addEventListener('click', () => closeModal());
+addEventListener('online', retrySync);
 function closeModal(){
   modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
   if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
@@ -794,17 +929,15 @@ modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
 addEventListener('keydown', e => { if(e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
 
 /* ---------- استلام الجائزة عبر واتساب (يفتح الرابط ثم تظهر الإحالة) ---------- */
-function onClaim(e){
-  const a = e.currentTarget;
-  if(a.getAttribute('aria-disabled') === 'true'){ e.preventDefault(); return; }
+function onClaim(){
   const st = Store.load(), sp = lastSpin(st); if(!sp) return;
-  if(!sp.claimed){ sp.claimed = true; sp.ct = Date.now(); Store.save(st); track('claim', { prize:sp.id, n:st.spins.length }); }
-  const n = st.spins.length;
+  const again = sp.claimed;
+  if(!again){ sp.claimed = true; Store.save(st); }
   refreshUI();
-  setTimeout(() => { if(n === 1) openRef(); else openModal('done'); }, 900);  // لا يمنع فتح واتساب؛ تظهر عند عودة المستخدم
+  const canRefer = st.spins.length === 1 && st.shares.length < CONFIG.referralTarget;
+  setTimeout(() => { if(canRefer) openRef(); else if(!again) openModal('done'); }, 900);  // لا يمنع فتح واتساب؛ تظهر عند عودة المستخدم
 }
 claimBtn.addEventListener('click', onClaim);
-claimInline.addEventListener('click', onClaim);
 
 /* ---------- الإحالة: مشاركة الرابط ---------- */
 const refNum = $('#refNum'), refDots = document.querySelectorAll('#refDots i'), refNote = $('#refNote');
@@ -840,7 +973,7 @@ function registerShare(source){
   const last = st.shares[st.shares.length - 1];
   if(last && Date.now() - last.t < CONFIG.minShareGapMs){ toast('تمت مشاركة قبل قليل — أرسل الرابط لصديق آخر.'); return; }
   st.shares.push({ t:Date.now(), s:source }); Store.save(st);
-  track('share', { n:st.shares.length, source });
+  track('share');
   renderRef(); refreshUI();
   const done = st.shares.length >= CONFIG.referralTarget;
   if(done){ Sound.win(); Confetti.celebrate(); }
@@ -917,10 +1050,12 @@ function init(){
   /* رابط إحالة؟ نسجّل من أرسله (جاهز للربط مع قاعدة بيانات لاحقاً) */
   try{
     const ref = new URLSearchParams(location.search).get('ref');
-    if(ref && ref !== st.vid && !st.ref){ st.ref = ref; Store.save(st); track('visit', { referredBy:ref }); }
+    if(ref && ref !== st.vid && !st.ref){ st.ref = ref; Store.save(st); }
   }catch(e){}
+  if(!st.seen){ st.seen = true; Store.save(st); track('visit'); }
   if(!st.spins.length){ area.classList.add('ready'); idle(); }
   refreshUI();
+  retrySync();
   settlePending('load');          // عاد المستخدم من واتساب بعد أن أُغلقت الصفحة
 }
 init();
