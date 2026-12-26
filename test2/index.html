@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبر لغتك الفارسية | أكاديمية نمو</title>
+<meta name="description" content="يوم كامل في إيران من الفجر إلى الليل. عشرة مواقف، ودقيقتين من وقتك. هل تكدر تتدبر أمرك؟">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_IQ">
+<meta property="og:site_name" content="أكاديمية نمو">
+<meta property="og:title" content="اختبر لغتك الفارسية 🇮🇷">
+<meta property="og:description" content="يوم كامل في إيران من الفجر إلى الليل. عشرة مواقف، ودقيقتين من وقتك. هل تكدر تتدبر أمرك؟">
+<meta property="og:url" content="https://nummoacademy.github.io/test2/">
+<meta property="og:image" content="https://nummoacademy.github.io/test/share-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16285C">
+<link rel="icon" href="../app/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+@property --s1{syntax:'<color>';inherits:true;initial-value:#2B3F7A}
+@property --s2{syntax:'<color>';inherits:true;initial-value:#F6B48F}
+@property --far{syntax:'<color>';inherits:true;initial-value:#8E7FA6}
+@property --city{syntax:'<color>';inherits:true;initial-value:#3A3F78}
+@property --tile{syntax:'<color>';inherits:true;initial-value:#2E8C9B}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+/* الختم يبدأ مكبّر: نقصّه عند حافة الشاشة حتى ما تنزاح الصفحة */
+html,body{overflow-x:hidden;overflow-x:clip}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#0F2148;line-height:1.75;min-height:100vh;min-height:100dvh;
+  --s1:#2B3F7A;--s2:#F6B48F;--far:#8E7FA6;--city:#3A3F78;--tile:#2E8C9B;--glow:.9;--stars:.5;
+  --ink:#0F2148;--mute:#51607F;--saf:#F6A81C;--ok:#0F7F63;--no:#B3263D;
+  background:var(--s1);transition:--s1 1.3s,--s2 1.3s,--far 1.3s,--city 1.3s,--tile 1.3s;overflow-x:hidden}
+h1,h2,h3,p{margin:0}h1,h2,h3,.big{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;line-height:1.25}
+button,a.b,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* المشهد */
+.scene{position:fixed;inset:0;z-index:0;background:linear-gradient(var(--s1),var(--s2) 62%);overflow:hidden;direction:ltr}
+.stars{position:absolute;inset:0 0 50%;opacity:var(--stars);transition:opacity 1.3s;background-image:radial-gradient(1.6px 1.6px at 12% 22%,#fff,transparent),radial-gradient(1.4px 1.4px at 28% 55%,#fff,transparent),radial-gradient(2px 2px at 44% 16%,#fff,transparent),radial-gradient(1.4px 1.4px at 61% 48%,#fff,transparent),radial-gradient(1.8px 1.8px at 77% 20%,#fff,transparent),radial-gradient(1.4px 1.4px at 90% 60%,#fff,transparent),radial-gradient(1.4px 1.4px at 6% 74%,#fff,transparent)}
+.sun{position:absolute;width:62px;height:62px;border-radius:50%;background:#FFD873;box-shadow:0 0 50px 16px rgba(255,214,110,.55);transform:translate(-50%,-50%);transition:left 1.3s cubic-bezier(.5,0,.2,1),top 1.3s cubic-bezier(.5,0,.2,1),background .8s,box-shadow .8s}
+.night .sun{background:#F3F0DF;box-shadow:0 0 40px 8px rgba(243,240,223,.35)}
+.land{position:absolute;left:0;width:2400px;height:300px;transition:transform 1.5s cubic-bezier(.5,0,.2,1)}
+.ground{position:absolute;inset:0;top:var(--road);background:var(--city)}
+.ground::before{content:"";position:absolute;left:0;right:0;top:13px;height:3px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 26px,transparent 26px 52px);background-position-x:var(--dash,0);transition:background-position-x 1.5s cubic-bezier(.5,0,.2,1)}
+.win{fill:#FFD98A;opacity:var(--glow);transition:opacity 1.3s}
+.taxi{position:absolute;top:calc(var(--road) - 36px);left:50%;width:104px;margin-left:-52px;transition:left .8s}
+.taxi .body{animation:idle 1.1s ease-in-out infinite}
+.taxi .wh{transform-box:fill-box;transform-origin:center}
+.go .taxi .wh{animation:spin .35s linear 4}.go .taxi .body{animation:bump .28s linear 5}
+@keyframes idle{50%{transform:translateY(1px)}}@keyframes bump{50%{transform:translateY(-3px)}}@keyframes spin{to{transform:rotate(-360deg)}}
+.plane{position:absolute;width:88px;top:calc(var(--road) - 210px);left:112%;opacity:.95}
+.intro .plane{animation:fly 9s linear infinite}
+@keyframes fly{from{left:112%;transform:translateY(0) rotate(4deg)}to{left:-30%;transform:translateY(-60px) rotate(4deg)}}
+
+/* الإطار */
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:620px;margin:0 auto;padding:14px 18px;color:#fff}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.95rem;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.brand img{width:36px;height:36px;border-radius:50%;background:#fff}
+.count{font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
+main{position:relative;z-index:2;max-width:600px;margin:0 auto;padding:var(--gap) 14px 28px}
+.card{position:relative;background:#fff;border-radius:26px;padding:24px 20px 22px;box-shadow:0 18px 50px rgba(8,16,44,.28)}
+.in{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(34px);opacity:0}}
+.intro h1{font-size:clamp(2rem,10.2vw,3.6rem)}
+.intro .lead{font-size:1.15rem;color:var(--ink);margin-top:8px}
+.gift-line{display:flex;gap:14px;align-items:center;margin:18px 0 20px;padding:14px 16px;border-radius:18px;background:#FFF1D2}
+.gift-line svg{width:44px;flex:none;animation:wig 3.2s ease-in-out infinite}
+@keyframes wig{0%,78%,100%{transform:none}82%{transform:rotate(-9deg)}87%{transform:rotate(8deg)}92%{transform:rotate(-5deg)}}
+.gift-line p{font-size:1rem;line-height:1.65}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:10px 20px;border:0;border-radius:18px;background:var(--saf);color:var(--ink);font-weight:800;font-size:1.14rem;text-decoration:none;text-align:center;transition:transform .15s,filter .2s}
+.b:hover{filter:brightness(1.05)}.b:active{transform:scale(.98)}
+.b.wa{background:#0E7A3B;color:#fff}.b.wa svg{width:26px;height:26px;flex:none}
+.b.line{background:transparent;border:2px solid #C9D3E4;font-size:1rem;min-height:50px}
+.tiny{font-size:.88rem;color:var(--mute);text-align:center;margin-top:12px;line-height:1.7}
+
+/* السؤال */
+.place{font-size:1.02rem;color:var(--mute);font-weight:600}
+.say{position:relative;margin:14px 0 16px;padding:16px 18px;border-radius:20px 20px 4px 20px;background:var(--ink);color:#fff}
+.say b{display:block;font-size:clamp(1.55rem,7vw,2.1rem);line-height:1.6;font-weight:800}
+.say b i{font-style:normal;display:inline-block;min-width:3.2em;border-bottom:3px dashed var(--saf);line-height:1}
+.say small{display:block;direction:ltr;text-align:right;color:#C5D0EA;font-size:.95rem}
+.ask{font-size:1.18rem;font-weight:800;margin-bottom:12px}
+.opts{display:grid;gap:10px}
+.o{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 16px;border-radius:16px;border:2px solid #D5DEEB;background:#F5F8FB;color:var(--ink);font-weight:600;font-size:1.1rem;text-align:start;transition:border-color .2s,background .2s,transform .15s,opacity .3s}
+.o:not(:disabled):hover{border-color:var(--ink)}.o:not(:disabled):active{transform:scale(.98)}.o:disabled{cursor:default;color:var(--ink);opacity:1}
+.o svg{width:24px;height:24px;margin-inline-start:auto;flex:none}
+.o.yes{background:var(--ok);border-color:var(--ok);color:#fff;animation:pop .4s}.o.bad{background:#FBE9EC;border-color:var(--no);color:var(--no);animation:shake .4s}.o.off{opacity:.5}
+@keyframes pop{50%{transform:scale(1.03)}}@keyframes shake{25%{transform:translateX(7px)}60%{transform:translateX(-5px)}}
+.why{margin-top:16px;animation:rise .4s both}
+.why p{margin-bottom:14px;font-size:1.05rem}
+.stamp{position:absolute;top:-70px;left:12px;width:92px;height:92px;display:grid;place-items:center;border-radius:50%;border:4px double var(--ok);color:var(--ok);background:#fff;font-family:Lalezar;font-size:1.45rem;line-height:1.1;text-align:center;transform:rotate(-14deg);animation:slam .38s cubic-bezier(.2,1.4,.5,1) both}
+.stamp.x{color:#A46A00;border-color:#A46A00;font-size:1.2rem}
+@keyframes slam{from{transform:rotate(-34deg) scale(2.6);opacity:0}}
+
+/* النتيجة */
+.score{display:flex;align-items:center;gap:18px;margin-top:14px}.score .big{font-size:4.8rem;line-height:1;white-space:nowrap}.score .big small{font-size:1.5rem;color:var(--mute)}.score h3{font-size:1.75rem}.score p{line-height:1.6}
+.done{font-size:clamp(2.1rem,9vw,2.8rem)}.flag{font-size:.72em}.dare{margin:16px 0 20px;padding:12px 16px;border-radius:18px;background:#FFF1D2;font-weight:800;font-size:1.1rem}
+.note{margin-top:14px;font-size:1.06rem}
+label{display:block;font-weight:800;margin-bottom:6px}
+input{width:100%;min-height:54px;padding:8px 16px;border-radius:16px;border:2px solid #C9D3E4;background:#fff;color:var(--ink);font-size:1.08rem;margin-bottom:12px}
+.code{display:inline-block;direction:ltr;padding:2px 14px;border-radius:10px;border:2px dashed var(--saf);font-weight:800;letter-spacing:.06em}
+.stack{display:grid;gap:10px}
+.fx{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fx i{position:absolute;width:7px;height:7px;border-radius:50%}
+@media(max-width:759px){main{overflow-x:clip}}
+@media(min-width:760px){.card{padding:32px 34px 30px}.opts.three{grid-template-columns:repeat(3,1fr)}.opts.three .o{justify-content:center;text-align:center;font-size:1.5rem}.opts.three .o svg{margin-inline-start:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#share{margin-top:12px}
+</style>
+</head>
+<body class="intro">
+<div class="scene" aria-hidden="true">
+  <div class="stars"></div><div class="sun" id="sun"></div>
+  <svg class="land" id="far" viewBox="0 0 2400 300" preserveAspectRatio="none"></svg>
+  <svg class="land" id="near" viewBox="0 0 2400 300"></svg>
+  <svg class="plane" viewBox="0 0 120 50"><path d="M4 27c0-5 8-8 18-8h20L62 3h10l-9 16h28l10-11h8l-5 16c4 2 4 6 0 8-6 3-20 3-34 3H22C12 35 4 32 4 27z" fill="#fff"/><path d="M50 27h26l12 17h-9z" fill="#D5DEEB"/></svg>
+  <div class="ground"></div>
+  <svg class="taxi" viewBox="0 0 120 52"><g class="body"><path d="M48 3h20v7H48z" fill="#fff"/><path d="M6 34c0-9 6-11 18-12l12-12h40l15 12c14 1 23 3 23 12v6H6z" fill="#F6C21C"/><path d="M39 13h16v10H30zM59 13h15l11 10H59z" fill="#16285C"/><path d="M6 31h108v4H6z" fill="#16285C" opacity=".25"/><path d="M6 27h7v5H6z" fill="#fff"/></g><g class="wh"><circle cx="31" cy="41" r="10" fill="#15193A"/><path d="M31 34v14M24 41h14" stroke="#C9D3E4" stroke-width="3"/></g><g class="wh"><circle cx="90" cy="41" r="10" fill="#15193A"/><path d="M90 34v14M83 41h14" stroke="#C9D3E4" stroke-width="3"/></g></svg>
+</div>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<header class="top"><span class="brand"><img src="../app/img/logo.png" alt="" width="36" height="36">أكاديمية نُمو</span><span class="count" id="count"></span></header>
+<main id="main"></main>
+<noscript><p style="position:relative;z-index:3;color:#fff;padding:20px;text-align:center">فعّل جافاسكربت لبدء الاختبار، أو راسلنا على واتساب: ‎+964 777 030 0029</p></noscript>
+
+<script>
+/* ============ ما قد تحتاج تعديله ============ */
+const PHONE = '9647770300027';
+/* o[0] هو الجواب الصحيح دائماً (المعرّف 0)، والترتيب يُخلط عند العرض. w رد الصح، x رد الخطأ */
+const Q = [
+ {p:'وصلت للمطار بإيران، وموظف الاستقبال شافك وابتسم وكال:', fa:'خوش اومدید', tr:'khosh umadid', q:'شنو يقصد؟', o:['أهلاً وسهلاً بيك','رحلة سعيدة','شلون كانت رحلتك؟'],
+  w:'أحسنت! هاي عبارة ترحيب، يعني أهلاً وسهلاً بيك. راح تسمعها هواية بإيران.', x:'«خوش اومدید» يعني أهلاً وسهلاً بيك، وتنكال عادةً للترحيب بالشخص من يوصل.'},
+ {p:'موظف الجوازات يكلك:', fa:'لطفاً گذرنامه‌تون رو نشون بدید.', tr:'lotfan gozarnāme-tun ro neshun bedid', q:'شنو يريد منك؟', o:['يريد يشوف جواز سفرك.','يريد تسلمه تذكرة الطيارة.','يريد يعرف وين رايح.'],
+  w:'مضبوط! «گذرنامه» يعني جواز السفر، و«نشون بدید» يعني ورّيني أو اعرضه إلي.', x:'انتبه للعبارة! «گذرنامه» هو جواز السفر، و«نشون بدید» يعني اعرضه إلي، مو تسلّمه تذكرة.'},
+ {p:'جاي تقرأ اسم شارع بإيران، ولاحظت حرف ما متعود عليه باللغة العربية.', q:'أي حرف من هاي الحروف ما موجود بحروفنا العربية؟', three:true, o:['گ','ق','ظ'],
+  w:'ممتاز! حرف «گ» موجود بالفارسية وما موجود بالأبجدية العربية. والحروف الإضافية بالفارسية هي: پ، چ، ژ، گ.', x:'مو صحيح! الحرف هو «گ»، وصوته قريب من حرف G بكلمة Golf بالإنجليزية.'},
+ {p:'وصلت للمكان اللي تريده، وتريد تكول للسائق يوقف هنا.', q:'شنو العبارة الأنسب؟', fo:true, o:['همین‌جا نگه دارید.','یه کم جلوتر برید.','همین دور و برا پیاده‌م کنید.'],
+  w:'عاشت إيدك! «همین‌جا نگه دارید» يعني وقف هنا.', x:'مو هاي! «همین‌جا نگه دارید» يعني وقف هنا. أما «یه کم جلوتر برید» فيعني تقدّم شوية، و«همین دور و برا پیاده‌م کنید» يعني نزّلني بهالمنطقة.'},
+ {p:'وصلت للفندق، وموظف الاستقبال يسألك:', fa:'چند شب می‌مونید؟', tr:'chand shab mimunid?', q:'شنو يريد يعرف منك؟', o:['كم ليلة راح تبقى بالفندق؟','كم شخص وياك؟','بأي ساعة راح تطلع من الفندق؟'],
+  w:'صحيح! «چند» يعني شكد أو كم، و«شب» يعني ليلة، و«می‌مونید» يعني راح تبقى.', x:'مو صحيح! «چند» يعني كم، و«شب» يعني ليلة، فهو يسألك كم ليلة راح تبقى.'},
+ {p:'بالمطعم، النادل سألك إذا تحب تطلب:', fa:'ماست چکیده', tr:'māst-e chekide', q:'شنو هذا الطبق؟', o:['لبن مصفّى وثخين (يشبه اللبنة)','شوربة لبن','حليب طازج'],
+  w:'برافو! «ماست» يعني روب أو لبن، و«چکیده» يعني مصفّى، فيصير لبن ثخين وقوامه قريب من اللبنة.', x:'مو صحيح! «ماست چکیده» هو لبن مصفّى وثخين، مو حليب ولا شوربة.'},
+ {p:'دخلت للسوق وعجبتك قطعة ملابس، وتريد تعرف شكد سعرها النهائي.', q:'شنو تكول للبائع؟', fo:true, o:['این چند درمیاد؟','این به چه دردی می‌خوره؟','اینو از کجا آوردید؟'],
+  w:'ممتاز! «این چند درمیاد؟» يعني بكم يطلع سعر هذا؟ وهي عبارة محكية وطبيعية جداً بالسوق.', x:'مو صحيح! «این چند درمیاد؟» هي العبارة اللي تستخدمها حتى تسأل عن السعر.'},
+ {p:'سألت البائع عن سعر بضاعة، وجاوبك:', fa:'دویست و پنجاه هزار تومن', tr:'devist-o panjāh hezār toman', q:'شكد السعر؟', o:['250 ألف تومان','205 آلاف تومان','2500 تومان'],
+  w:'مضبوط! «دویست» يعني مئتين، و«پنجاه» يعني خمسين، و«هزار» يعني ألف. يعني 250 ألف تومان.', x:'انتبه للأرقام! مئتين + خمسين، وبعدين تضيف ألف، فيصير المجموع 250 ألف تومان.'},
+ {p:'تحچي ويا صديق إيراني عن رحلة فاتتك، وتريد تكله: لو طلعت أوكت، چان لحكت عالقطار.', q:'أي جملة تعبّر عن هذا المعنى؟', fo:true, o:['اگه زودتر راه افتاده بودم، به قطار می‌رسیدم.','اگه زودتر راه بیفتم، به قطار می‌رسم.','اگه زودتر راه افتاده باشم، به قطار می‌رسم.'],
+  w:'رائع! هاي جملة شرطية عن موقف بالماضي ما صار. «راه افتاده بودم» يعني چنت طالع، و«می‌رسیدم» يعني چان لحكت.', x:'انتبه للزمن: أنت تحچي عن فرصة راحت بالماضي، ولهذا نستخدم «راه افتاده بودم» و«می‌رسیدم».'},
+ {p:'اشتريت غرض من محل، ومن خلص البائع الحساب كاللك بابتسامة:', fa:'قابلی نداره!', tr:'ghābeli nadāre', q:'شنو التصرف الصحيح؟', o:['تشكره وتدفع المبلغ المتفق عليه.','تاخذ الغرض وتمشي، لأن البائع يكول مجاني.','تصرّ عليه ينزّل السعر أكثر.'],
+  w:'أحسنت! «قابلی نداره» تعبير مجاملة بالفارسية، ومعناه تقريباً «خليها علينه». مو بالضرورة يعني الغرض مجاني، وإنما احجاية التنكال.', x:'انتبه! مو كل مجاملة إيرانية معناها الشي مجاني. «قابلی نداره» من عبارات التعارف، والمقصود بيها المجاملة والتواضع.'}
+];
+const SHARE = `جربت هذا الاختبار حتى أشوف شكد أعرف باللغة الفارسية 🇮🇷
+
+اختبار حلو بيه مواقف ومحادثات من الحياة اليومية بإيران.
+
+جربه أنت همين وشوف شكد تكدر تتصرف إذا رحت لإيران 😁
+
+https://nummoacademy.github.io/test2/`;
+const SKY = [
+ ['#2B3F7A','#F6B48F','#8E7FA6','#3A3F78','#2E8C9B',.9,.5],['#39579A','#FBCB9E','#9C92B4','#41508A','#2F98A5',.5,.15],['#2F68A8','#FADDB2','#9DB0C6','#46609A','#2CA3AC',.1,0],
+ ['#1F6FAE','#C9EAF0','#9CC0D2','#3F6C9E','#24A9AD',0,0],['#1A71B0','#CDEEF5','#9AC6D6','#3C709F','#22AEB0',0,0],['#1A71B0','#D6F0EE','#9AC6D6','#3C709F','#22AEB0',0,0],
+ ['#25659F','#FCE3AE','#B9B7A6','#45628E','#2AA3A6',0,0],['#3B5894','#FFC46B','#C79A78','#4B4F80','#2F95A0',.2,0],['#51387A','#F47B45','#A85E72','#3E3268','#2C7F92',.6,.1],
+ ['#231F58','#9A4E86','#54397A','#241F52','#256D86',.95,.6],['#0B1338','#2A3F85','#1F2C66','#121B48','#1F6480',1,1]
+];
+/* ============================================ */
+const $=s=>document.querySelector(s), main=$('#main'), body=document.body, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const KEY='nemmo.test2.v2';
+let st={i:-1,a:[],name:''};
+try{const s=JSON.parse(sessionStorage.getItem(KEY));if(s&&Array.isArray(s.a)&&s.a.length<=Q.length)st=s}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const IC={ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg>',no:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.600-6.100c-.3-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.1-1.500-.7-2.500-1.300-3.400-3-.3-.5.200-.4.700-1.400.1-.2 0-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.300-.9.900-1.200 1.900-.8 3.200.3 1 1 2 1.100 2.200 1.500 2.200 3.300 3.600 5.900 4.500 1.600.5 2.300.4 3.100.2.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200 0-.1-.2-.2-.5-.300z"/></svg>',
+ gift:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20h36v22a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#B3263D"/><path d="M3 13h42v9H3z" fill="#D23A50"/><path d="M20 13h8v32h-8z" fill="#F6A81C"/><path d="M24 13C17 13 11 10 12 6s9-3 12 7c3-10 11-11 12-7s-5 7-12 7z" fill="none" stroke="#F6A81C" stroke-width="3.500"/></svg>'};
+
+/* رسم المدينة: صور ظلّية بسيطة تُقرأ من اليمين إلى اليسار مع الرحلة */
+(function(){
+  let f='<path fill="var(--far)" d="M0 300V190';for(let x=0;x<=2400;x+=150)f+=`L${x+75} ${120+((x*7)%5)*16}L${x+150} ${196-((x*3)%4)*9}`;$('#far').innerHTML=f+'V300z"/>';
+  const c=[],r=(x,y,w,h,q='')=>c.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${q||'fill="var(--city)"'}/>`),p=(d,q='')=>c.push(`<path d="${d}" ${q||'fill="var(--city)"'}/>`);
+  const win=(x,y,w=9,h=13)=>r(x,y,w,h,'class="win"');
+  const dome=(x,w,h,b)=>{r(x,300-b,w,b);const y=300-b,m=x+w/2;p(`M${x+4} ${y}C${x-w*.12} ${y-h*.5} ${m-w*.2} ${y-h*.82} ${m} ${y-h}C${m+w*.2} ${y-h*.82} ${x+w*1.12} ${y-h*.5} ${x+w-4} ${y}z`,'fill="var(--tile)"');r(m-1.500,y-h-16,3,18,'fill="#F6C21C"');r(x,y-7,w,7,'fill="#F6C21C" opacity=".8"');p(`M${m-w*.2} 300V${300-b*.45}Q${m} ${300-b*.95} ${m+w*.2} ${300-b*.45}V300z`,'class="win"')};
+  const minaret=(x,h)=>{r(x,300-h,16,h);r(x-5,300-h+22,26,7,'fill="var(--tile)"');p(`M${x-2} ${300-h}Q${x+8} ${300-h-26} ${x+18} ${300-h}z`,'fill="var(--tile)"')};
+  const house=(x,w,h,n=2)=>{r(x,300-h,w,h);for(let i=0;i<n;i++)for(let j=0;j<Math.floor((h-18)/30);j++)if((i+j+x)%3)win(x+12+i*(w-24)/Math.max(1,n-1)-(n>1?4:0),300-h+14+j*30)};
+  const wind=(x,h)=>{r(x,300-h,34,h);for(let i=0;i<3;i++)r(x+6+i*9,300-h+9,4,30,'fill="var(--far)"')};
+  const tree=(x,h)=>p(`M${x} 300Q${x-13} ${300-h*.4} ${x} ${300-h}Q${x+13} ${300-h*.4} ${x} 300z`,'fill="var(--city)" opacity=".85"');
+  /* المطار */ r(2130,238,250,62);for(let i=0;i<11;i++)win(2142+i*21,254,13,18);p('M2280 238l8-82h22l8 82z');p('M2268 156l8-26h46l8 26z','fill="var(--tile)"');
+  tree(2100,84);tree(2078,66);house(1985,70,96,3);wind(1940,132);house(1880,58,80);
+  /* الفندق */ r(1700,120,120,180);for(let i=0;i<4;i++)for(let j=0;j<5;j++)win(1714+i*26,134+j*32,14,18);r(1700,112,120,8,'fill="var(--tile)"');tree(1680,96);tree(1840,78);house(1590,76,72,3);
+  /* الجامع */ minaret(1300,214);dome(1330,150,104,96);minaret(1494,214);house(1230,62,64);tree(1540,92);tree(1560,72);tree(1276,80);
+  /* البازار */ r(880,206,320,94);for(let i=0;i<7;i++){const x=896+i*43;p(`M${x} 300V246Q${x+15} 212 ${x+30} 246V300z`,'class="win"')}r(880,200,320,7,'fill="var(--tile)"');dome(1000,72,50,102);wind(840,128);
+  /* الجسر */ r(300,226,470,18);r(300,218,470,8,'fill="var(--tile)"');for(let i=0;i<12;i++){const x=302+i*39;p(`M${x} 300V244h39v56h-7V270Q${x+19.500} 240 ${x+7} 270V300z`);p(`M${x+7} 300V270Q${x+19.500} 244 ${x+32} 270V300z`,'fill="var(--far)"')}
+  tree(800,88);tree(270,86);tree(246,68);
+  /* البرج */ p('M150 300l14-190h16l14 190z');p('M146 116h52l-10-24h-32z','fill="var(--tile)"');r(170,30,4,62);house(60,64,92);house(10,44,66,2);
+  $('#near').innerHTML=c.join('');
+})();
+
+let step=0,baseW=0,baseH=0;
+function place(){
+  /* الارتفاع يثبت على أول قياس، حتى ما تقفز الصفحة لما يختفي شريط المتصفح أو تطلع لوحة المفاتيح */
+  if(innerWidth!==baseW){baseW=innerWidth;baseH=innerHeight}
+  const vw=baseW,vh=baseW>=760?innerHeight:baseH,wide=vw>=760,road=wide?Math.round(vh*.86):Math.max(128,Math.round(Math.min(vh*.3,128+(vh-680)*.9))),t=step/10;
+  const s=body.style;s.setProperty('--road',road+'px');s.setProperty('--gap',wide?'22px':(road+34-64)+'px');
+  const k=wide?1.25:.72, W=2400*k, max=Math.max(0,W-vw);
+  $('#near').style.cssText=`width:${W}px;height:${300*k}px;top:${road-300*k+1}px;transform:translateX(${-max*(1-t)}px)`;
+  $('#far').style.cssText=`width:${W}px;height:${300*k}px;top:${road-300*k+1}px;transform:translateX(${-max*.45*(1-t)}px)`;
+  $('.ground').style.setProperty('--dash',(max*t)+'px');
+  const c=SKY[step];['--s1','--s2','--far','--city','--tile','--glow','--stars'].forEach((n,i)=>s.setProperty(n,c[i]));
+  const night=step>=9;body.classList.toggle('night',night);
+  const u=night?(step===10?.3:.12):t/.85, a=Math.PI*u;
+  $('#sun').style.left=(92-84*u)+'%';$('#sun').style.top=(road-26-Math.sin(a)*(road-(wide?120:96)))+'px';
+  $('.taxi').style.left=wide?'12%':'50%';
+}
+addEventListener('resize',place);
+function travel(n){if(n===step)return place();step=n;place();if(calm)return;body.classList.add('go');setTimeout(()=>body.classList.remove('go'),1500)}
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+const score=()=>st.a.filter(Boolean).length;
+function put(h){main.innerHTML=h;scrollTo({top:0,behavior:'instant'})}
+
+function intro(){
+  body.className='intro';$('#count').textContent='';step=0;place();
+  put(`<section class="card in"><h1>اختبر لغتك الفارسية <span class="flag">🇮🇷</span></h1><p class="lead">يوم كامل في إيران من الفجر إلى الليل. عشرة مواقف، ودقيقتين من وقتك. هل تكدر تتدبر أمرك؟</p>
+  <p class="dare">اختبر نفسك وشوف شكد تكدر تتصرف بإيران!</p>
+  <button class="b" id="go">ابدأ الرحلة</button><p class="tiny">لا تحتاج إلى معرفة سابقة، ولا إلى تسجيل.</p></section>`);
+  $('#go').onclick=()=>{st={i:0,a:[],name:st.name||''};save();ask()};
+}
+function ask(){
+  const n=st.i,x=Q[n];body.className='';travel(n);$('#count').textContent=`${n+1} من ${Q.length}`;
+  const o=shuffle([0,1,2]);
+  put(`<section class="card in" id="qc"><p class="place">${x.p}</p>${x.fa?`<div class="say"><b lang="fa">${x.fa.replace('___','<i></i>')}</b><small>${x.tr}</small></div>`:'<div style="height:10px"></div>'}<h2 class="ask" id="ask" tabindex="-1" style="font-family:inherit">${x.q}</h2>
+  <div class="opts ${x.three?'three':''}" role="group" aria-labelledby="ask">${o.map(d=>`<button class="o" type="button" data-id="${d}" ${x.fo||x.three?'lang="fa"':''}><span>${x.o[d]}</span></button>`).join('')}</div><div id="why" aria-live="polite"></div></section>`);
+  $('#ask').focus({preventScroll:true});
+  main.querySelectorAll('.o').forEach(b=>b.onclick=()=>answer(b));
+}
+/* ينزل للزر بعد ما تخلص حركة ظهور الشرح، ويتأكد إنه ظاهر كامل */
+function reveal(e){
+  const go=b=>{if(!e.isConnected)return;const d=e.getBoundingClientRect().bottom+16-innerHeight;if(d>1)scrollBy({top:d,behavior:b})};
+  setTimeout(()=>go(calm?'instant':'smooth'),calm?0:430);if(!calm)setTimeout(()=>go('instant'),1250);
+}
+function answer(b){
+  const x=Q[st.i],ok=b.dataset.id==='0';if(st.a.length>st.i)return;
+  st.a[st.i]=ok;save();
+  main.querySelectorAll('.o').forEach(e=>{e.disabled=true;const r=e.dataset.id==='0';e.classList.add(r?'yes':e===b?'bad':'off');if(r)e.insertAdjacentHTML('beforeend',IC.ok);else if(e===b)e.insertAdjacentHTML('beforeend',IC.no)});
+  if(navigator.vibrate)try{navigator.vibrate(ok?18:[12,60,12])}catch(e){}
+  const last=st.i===Q.length-1;
+  $('#qc').insertAdjacentHTML('beforeend',`<span class="stamp ${ok?'':'x'}" aria-hidden="true">${ok?'آفرین':'تعلّمتها'}</span>`);
+  $('#why').innerHTML=`<div class="why ${ok?'':'x'}"><p>${ok?x.w:x.x}</p><button class="b" id="nx">${last?'أنهِ الرحلة':'أكمل الرحلة'}</button></div>`;
+  const nx=$('#nx');nx.onclick=()=>{st.i++;save();st.i<Q.length?ask():result()};
+  nx.focus({preventScroll:true});reveal(nx);
+}
+/* m = أقل عدد إجابات صحيحة لهذا المستوى */
+const LV=[
+ {m:8,t:'ممتاز',d:'عندك خلفية واطلاع جيد باللغة.'},
+ {m:5,t:'جيد جداً',d:'تحتاج إلى تطوير وتعزيز مهاراتك.'},
+ {m:0,t:'بداية الطريق',d:'تحتاج إلى تأسيس وتقوية لغتك.'}
+];
+const level=()=>LV.find(l=>score()>=l.m);
+function msg(){
+  const d=new Date(),day=`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+  return ['مرحباً، أكملت اختبار اللغة الفارسية في أكاديمية نُمو، وهاي نتيجتي:',st.name?`الاسم: ${st.name}`:'',`النتيجة: ${score()} من ${Q.length}`,`المستوى: ${level().t}`,`تاريخ الاختبار: ${st.day||(st.day=day)}`,'أرغب بالحصول على هديتي والاستشارة المجانية مع المدربة زهراء سعد.'].filter(Boolean).join('\n');
+}
+const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+function result(){
+  body.className='';travel(10);$('#count').textContent='';
+  put(`<section class="card in"><h2 id="rt" tabindex="-1" class="done">🎉 أكملت الرحلة!</h2>
+  <div class="score"><p class="big"><span id="sc">${score()}</span> <small>من ${Q.length}</small></p><div><h3>${level().t}</h3><p>${level().d}</p></div></div>
+  <div class="gift-line">${IC.gift}<p><b>أرسل نتيجتك النهائية عبر واتساب الأكاديمية، واحصل على هديتك واستشارتك المجانية مع المدربة زهراء سعد.</b></p></div>
+  <label for="nm">اسمك (اختياري)</label><input id="nm" autocomplete="name" maxlength="40">
+  <a class="b wa" id="send" href="#">${IC.wa}<span>أرسل نتيجتي عبر واتساب</span></a>
+  <button class="b line" id="share" type="button">شارك الاختبار ويا صديق</button></section>`);
+  const nm=$('#nm'),a=$('#send'),up=()=>{st.name=nm.value.trim();a.href=wa(msg());save()};nm.value=st.name||'';nm.oninput=up;up();
+  $('#share').onclick=()=>{const w=()=>{location.href='https://wa.me/?text='+encodeURIComponent(SHARE)};
+    if(navigator.share)navigator.share({text:SHARE}).catch(e=>{if(e.name!=='AbortError')w()});else w()};
+  $('#rt').focus({preventScroll:true});works(7);
+  if(!calm){const e=$('#sc'),n=score();let k=0;e.textContent=0;const t=setInterval(()=>{if(k>=n||!e.isConnected){clearInterval(t);e.textContent=n}else e.textContent=++k},100)}
+}
+
+/* ألعاب نارية */
+function works(n){
+  if(calm||!document.body.animate)return;const fx=$('#fx'),C=['#F6A81C','#FF6B7D','#7FE3E0','#fff','#FFD873'],top=innerWidth>=760?.6:.24;
+  for(let b=0;b<n;b++)setTimeout(()=>{const x=innerWidth*(.1+Math.random()*.8),y=innerHeight*(.05+Math.random()*top),c=C[b%C.length];
+    for(let k=0;k<22;k++){const e=document.createElement('i'),a=k/22*6.283,d=50+Math.random()*60;e.style.cssText=`left:${x}px;top:${y}px;background:${c}`;fx.appendChild(e);
+      e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`,opacity:1,offset:.55},{transform:`translate(${Math.cos(a)*d*1.1}px,${Math.sin(a)*d+46}px) scale(.2)`,opacity:0}],{duration:1500,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>e.remove()}},b*330);
+}
+/* استكمال من حيث توقف */
+if(st.i>=Q.length)result();else if(st.i>=0){if(st.a.length>st.i)st.i=st.a.length;st.i>=Q.length?result():ask()}else intro();
+</script>
+</body>
+</html>
