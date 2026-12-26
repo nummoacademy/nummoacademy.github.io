@@ -396,7 +396,7 @@ const Store = (() => {
     if(!Array.isArray(o.spins)) o.spins = o.id ? [{ id:o.id, t:o.t || Date.now(), claimed:false }] : [];   // دعم النسخة القديمة
     if(!Array.isArray(o.shares)) o.shares = [];
     if(!o.vid) o.vid = uid();
-    return { v:2, vid:o.vid, ref:o.ref || null, spins:o.spins, shares:o.shares };
+    return { v:2, vid:o.vid, ref:o.ref || null, spins:o.spins, shares:o.shares, pending:o.pending || null };
   }
   return {
     load(){
@@ -846,27 +846,49 @@ function registerShare(source){
   if(done){ Sound.win(); Confetti.celebrate(); }
   else { Sound.tick(.6); toast('✅ تم تسجيل مشاركة (' + st.shares.length + '/' + CONFIG.referralTarget + ')'); }
 }
+/* ---- محاولة المشاركة المعلّقة ----
+   عند فتح واتساب قد يُجمَّد المتصفح أو يُغلق الصفحة، فلا يصلها رد من قائمة المشاركة.
+   لذلك نحفظ المحاولة قبل الفتح، ونحتسبها عند العودة (من نفس الصفحة أو بعد إعادة تحميلها). */
+let hiddenSincePending = false;
+function startShare(source){
+  const st = Store.load(); st.pending = { t:Date.now(), s:source }; Store.save(st);
+  hiddenSincePending = false;
+}
+function clearPending(){ const st = Store.load(); if(st.pending){ st.pending = null; Store.save(st); } }
+function settlePending(reason){
+  const st = Store.load(), p = st.pending; if(!p) return;
+  const age = Date.now() - p.t;
+  if(age > 30*60*1000){ clearPending(); return; }                      // محاولة قديمة: نتجاهلها
+  if(reason === 'native' || (age >= CONFIG.minAwayMs && (hiddenSincePending || reason === 'load'))){
+    st.pending = null; Store.save(st); registerShare(p.s);
+  }
+}
 function waFallback(){
-  pendingShare = { t:Date.now() };
+  startShare('whatsapp');
   window.open('https://wa.me/?text=' + encodeURIComponent(CONFIG.shareText + '\n' + shareUrl()), '_blank');
 }
 async function onShare(){
   Sound.init();
   if(navigator.share){
+    startShare('native');
     try{
       await navigator.share({ title:CONFIG.shareTitle, text:CONFIG.shareText, url:shareUrl() });
-      registerShare('native');
-    }catch(e){ if(e && e.name !== 'AbortError') waFallback(); }
+      settlePending('native');                                             // اكتملت المشاركة (نسخ الرابط أو إرساله)
+    }catch(e){
+      if(e && e.name === 'AbortError') clearPending();                     // أغلق القائمة دون إرسال
+      else { clearPending(); waFallback(); }
+    }
   } else waFallback();
 }
 shareBtn.addEventListener('click', onShare);
 shareWa.addEventListener('click', e => { e.preventDefault(); Sound.init(); waFallback(); });
-/* عند العودة من واتساب نحتسب المشاركة إن غاب المستخدم مدة كافية */
+/* عند العودة من واتساب نحتسب المشاركة (حتى لو لم تردّ قائمة المشاركة) */
 document.addEventListener('visibilitychange', () => {
-  if(document.hidden || !pendingShare) return;
-  const away = Date.now() - pendingShare.t; pendingShare = null;
-  if(away >= CONFIG.minAwayMs) registerShare('whatsapp'); else toast('لم تكتمل المشاركة — حاول مرة أخرى.');
+  if(document.hidden){ if(Store.load().pending) hiddenSincePending = true; }
+  else settlePending('visible');
 });
+addEventListener('pagehide', () => { if(Store.load().pending) hiddenSincePending = true; });
+addEventListener('pageshow', () => settlePending('visible'));
 spinAgainBtn.addEventListener('click', () => { closeModal(); setTimeout(onSpinClick, 350); });
 $('#doneClose').addEventListener('click', closeModal);
 
@@ -899,6 +921,7 @@ function init(){
   }catch(e){}
   if(!st.spins.length){ area.classList.add('ready'); idle(); }
   refreshUI();
+  settlePending('load');          // عاد المستخدم من واتساب بعد أن أُغلقت الصفحة
 }
 init();
 /* إعادة الرسم عند تحميل الخط أو تغيير حجم الشاشة */
